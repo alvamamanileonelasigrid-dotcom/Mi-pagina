@@ -1,0 +1,20 @@
+[
+  {
+    "codigo": "LUN001",
+    "nombre": "Polera LUNARA",
+    "precio": "59.90",
+    "imagen": "imagenes/polera.jpg"
+  },
+  {
+    "codigo": "LUN002",
+    "nombre": "Polera Básica",
+    "precio": "49.90",
+    "imagen": "imagenes/polera.jpg"
+  },
+  {
+    "codigo": "LUN003",
+    "nombre": "Polera Premium",
+    "precio": "79.90",
+    "imagen": "imagenes/polera.jpg"
+  }
+]

@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNARA - Contacto</title>
+<link rel="icon" type="image/png" href="imagenes/icono-lunara.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        :root {
+            --fondo-pagina: #F8F5F0;
+            --texto-oscuro: #5C2433;
+            --texto-claro: #997A83;
+            --boton-rosa: #F4C5D7;
+            --boton-rosa-oscuro: #E981A4;
+            --borde-suave: #EBE5E0;
+            --blanco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+
+        .titulo-marca {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==================== CABECERA ==================== */
+        .header {
+            background: var(--blanco);
+            padding: 20px 50px;
+            border-bottom: 1px solid var(--borde-suave);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--texto-oscuro);
+        }
+
+        .buscador input {
+            padding: 10px 18px;
+            border: 1px solid var(--borde-suave);
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            outline: none;
+            width: 260px;
+            background: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+        }
+
+        .buscador input:focus {
+            border-color: var(--boton-rosa-oscuro);
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .menu a {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--texto-oscuro);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .menu a:hover, .menu a.activo {
+            color: var(--boton-rosa-oscuro);
+        }
+
+        .btn-registro-moderno {
+            background: var(--boton-rosa);
+            color: var(--texto-oscuro);
+            border: 1px solid var(--borde-suave);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-registro-moderno:hover {
+            background: var(--boton-rosa-oscuro);
+            color: var(--blanco);
+            transform: translateY(-1px);
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--texto-oscuro);
+        }
+
+        .usuario i {
+            font-size: 20px;
+            color: var(--boton-rosa-oscuro);
+        }
+
+        #contadorCarrito {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* ==================== HERO ==================== */
+        .hero-contacto {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .texto-contacto span {
+            font-size: 13px;
+            color: var(--texto-claro);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .texto-contacto h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: var(--texto-oscuro);
+            margin: 10px 0 18px 0;
+        }
+
+        .texto-contacto p {
+            font-size: 15px;
+            color: var(--texto-claro);
+            line-height: 1.8;
+        }
+
+        .hero-imagen-contacto img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+            border-radius: 18px;
+            border: 1px solid var(--borde-suave);
+        }
+
+        /* ==================== BLOQUE PRINCIPAL: DOS COLUMNAS ==================== */
+        .contacto-principal {
+            max-width: 1200px;
+            margin: 0 auto 70px auto;
+            padding: 0 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .columna-contacto {
+            background: var(--blanco);
+            border-radius: 18px;
+            border: 1px solid var(--borde-suave);
+            padding: 35px 30px;
+        }
+
+        .columna-titulo {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--texto-oscuro);
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--borde-suave);
+        }
+
+        /* === LISTA DE CONTACTOS === */
+        .lista-contactos {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .item-contacto {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid var(--borde-suave);
+        }
+
+        .item-contacto:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .icono-contacto {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--fondo-pagina);
+            border-radius: 50%;
+            color: var(--boton-rosa-oscuro);
+            font-size: 22px;
+        }
+
+        .texto-item h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--texto-oscuro);
+            margin-bottom: 3px;
+        }
+
+        .texto-item p {
+            font-size: 13px;
+            color: var(--boton-rosa-oscuro);
+            margin-bottom: 4px;
+        }
+
+        .texto-item span {
+            font-size: 11px;
+            color: var(--texto-claro);
+        }
+
+        .qr-contenedor {
+            width: 120px;
+            height: 120px;
+            margin-left: auto;
+            border-radius: 10px;
+            border: 1px solid var(--borde-suave);
+            padding: 8px;
+            background: var(--blanco);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qr-contenedor img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+
+        .enlace-contacto {
+            display: inline-block;
+            margin-top: 6px;
+            font-size: 12px;
+            color: var(--boton-rosa-oscuro);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.25s ease;
+        }
+
+        .enlace-contacto:hover {
+            color: var(--texto-oscuro);
+        }
+
+        /* === FORMULARIO === */
+        .formulario-contacto input,
+        .formulario-contacto textarea {
+            font-family: 'Poppins', sans-serif;
+            border: 1px solid var(--borde-suave);
+            border-radius: 12px;
+            padding: 13px 16px;
+            margin-bottom: 18px;
+            width: 100%;
+            outline: none;
+            background: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+            transition: border-color 0.25s ease;
+            font-size: 14px;
+        }
+
+        .formulario-contacto input:focus,
+        .formulario-contacto textarea:focus {
+            border-color: var(--boton-rosa-oscuro);
+        }
+
+        .formulario-contacto button {
+            width: 100%;
+            background: var(--boton-rosa);
+            color: var(--texto-oscuro);
+            border: none;
+            padding: 15px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 15px;
+        }
+
+        .formulario-contacto button:hover {
+            background: var(--boton-rosa-oscuro);
+            color: var(--blanco);
+            transform: translateY(-1px);
+        }
+
+        /* ==================== MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(92, 36, 51, 0.4);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.activo {
+            display: flex;
+        }
+
+        .modal-contenido {
+            background: var(--blanco);
+            padding: 35px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 480px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--borde-suave);
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--texto-claro);
+            transition: color 0.25s ease;
+        }
+
+        .cerrar-modal:hover {
+            color: var(--boton-rosa-oscuro);
+        }
+
+        .modal-contenido h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: var(--texto-oscuro);
+        }
+
+        .modal-sub {
+            color: var(--texto-claro);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--texto-oscuro);
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--borde-suave);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            background: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+            transition: border-color 0.25s ease;
+        }
+
+        .campo input:focus {
+            border-color: var(--boton-rosa-oscuro);
+        }
+
+        .fila-doble {
+            display: flex;
+            gap: 10px;
+        }
+
+        .fila-doble .campo {
+            flex: 1;
+        }
+
+        .fila-triple {
+            display: flex;
+            gap: 10px;
+        }
+
+        .fila-triple .campo {
+            flex: 1;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--boton-rosa-oscuro);
+        }
+
+        .checkbox label {
+            font-size: 13px;
+            color: var(--texto-oscuro);
+        }
+
+        .btn-registrar {
+            width: 100%;
+            background: var(--boton-rosa);
+            color: var(--texto-oscuro);
+            padding: 13px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-registrar:hover {
+            background: var(--boton-rosa-oscuro);
+            color: var(--blanco);
+            transform: translateY(-1px);
+        }
+
+        /* ==================== PIE DE PÁGINA ==================== */
+        .footer {
+            background: var(--blanco);
+            border-top: 1px solid var(--borde-suave);
+            padding: 45px 50px;
+            margin-top: 70px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 35px;
+        }
+
+        .footer-col h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--texto-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .footer-col h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--texto-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            color: var(--texto-claro);
+            line-height: 1.7;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: var(--texto-claro);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.25s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--boton-rosa-oscuro);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 900px) {
+            .contacto-principal {
+                grid-template-columns: 1fr;
+                padding: 0 25px;
+            }
+            .hero-contacto {
+                grid-template-columns: 1fr;
+                padding: 0 25px;
+                margin: 35px auto;
+                gap: 30px;
+            }
+            .header {
+                flex-direction: column;
+                padding: 20px 25px;
+            }
+            .menu {
+                gap: 20px;
+            }
+            .item-contacto {
+                flex-wrap: wrap;
+            }
+            .qr-contenedor {
+                margin: 10px auto 0 auto;
+            }
+            .footer {
+                padding: 35px 25px;
+            }
+            .fila-triple {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h2 class="titulo-marca"><a href="index.html" style="text-decoration: none; color: inherit;">LUNARA</a></h2>
+        </div>
+
+
+
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="contacto.html" class="activo">Contacto</a>
+        </nav>
+
+        <div class="acciones-header" style="display: flex; align-items: center; gap: 15px;">
+            <button id="btnAbrirRegistro" class="btn-registro-moderno">
+                <i class="fa-solid fa-user-plus"></i> Regístrate
+            </button>
+            <a href="carrito.html" class="usuario">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="contadorCarrito">0</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero-contacto">
+            <div class="texto-contacto">
+                <span>Estamos para ayudarte</span>
+                <h1 class="titulo-marca">Conecta con LUNARA</h1>
+                <p>
+                    ¿Tienes dudas sobre nuestros productos, tallas o pedidos?<br>
+                    Nuestro equipo estará encantado de atenderte con la mayor prontitud y amabilidad.
+                </p>
+            </div>
+
+            <div class="hero-imagen-contacto">
+                <img id="contactoHeroImagen" class="contacto-hero-img" src="imagenes/contacto.jpg" alt="LUNARA - Contacto">
+            </div>
+        </section>
+
+        <!-- ==============================================
+            DISTRIBUCIÓN PROFESIONAL: IZQUIERDA CONTACTOS, DERECHA FORMULARIO
+        ============================================== -->
+        <section class="contacto-principal">
+            <!-- COLUMNA IZQUIERDA: DATOS Y QR -->
+            <div class="columna-contacto">
+                <h2 class="columna-titulo">Información de contacto</h2>
+
+                <div class="lista-contactos">
+                    <!-- WHATSAPP -->
+                    <div class="item-contacto">
+                        <div class="icono-contacto"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div class="texto-item">
+                            <h3>WhatsApp</h3>
+                            <p>Atención personalizada</p>
+                            <span>Escríbenos al instante</span>
+                            <a href="https://wa.me/51938549752" target="_blank" class="enlace-contacto">Ir al chat</a>
+                        </div>
+                        <div class="qr-contenedor">
+                            <img src="imagenes/qr-whatsapp.png" alt="QR WhatsApp" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+
+                    <!-- INSTAGRAM -->
+                    <div class="item-contacto">
+                        <div class="icono-contacto"><i class="fa-brands fa-instagram"></i></div>
+                        <div class="texto-item">
+                            <h3>Instagram</h3>
+                            <p>@lunaratutiendafavorita</p>
+                            <span>Síguenos en nuestras publicaciones</span>
+                            <a href="https://www.instagram.com/lunaratutiendafavorita?igsh=YXRoZDdqOGp0ZTBt" target="_blank" class="enlace-contacto">Ver perfil</a>
+                        </div>
+                        <div class="qr-contenedor">
+                            <img src="imagenes/qr-instagram.png" alt="QR Instagram" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+
+                    <!-- TIKTOK -->
+                    <div class="item-contacto">
+                        <div class="icono-contacto"><i class="fa-brands fa-tiktok"></i></div>
+                        <div class="texto-item">
+                            <h3>TikTok</h3>
+                            <p>@lunara4807</p>
+                            <span>Conoce nuestras novedades</span>
+                            <a href="https://www.tiktok.com/@lunara4807?_r=1&_t=ZS-98Q7eq26KFk" target="_blank" class="enlace-contacto">Ver perfil</a>
+                        </div>
+                        <div class="qr-contenedor">
+                            <img src="imagenes/qr-tiktok.png" alt="QR TikTok" onerror="this.style.display='none'">
+                        </div>
+                    </div>
+
+                    <!-- FACEBOOK -->
+                    <div class="item-contacto">
+                        <div class="icono-contacto"><i class="fa-brands fa-facebook-f"></i></div>
+                        <div class="texto-item">
+                            <h3>Facebook</h3>
+                            <p>LUNARA Oficial</p>
+                            <span>Únete a nuestra comunidad</span>
+                            <a href="https://www.facebook.com/share/1Ex3nrZ1Z1/" target="_blank" class="enlace-contacto">Ver página</a>
+                        </div>
+                    </div>
+
+                    <!-- CORREO -->
+                    <div class="item-contacto">
+                        <div class="icono-contacto"><i class="fa-solid fa-envelope"></i></div>
+                        <div class="texto-item">
+                            <h3>Correo electrónico</h3>
+                            <p>lunaratutiendafavorita@gmail.com</p>
+                            <span>Escríbenos tus consultas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- COLUMNA DERECHA: FORMULARIO -->
+            <div class="columna-contacto">
+                <h2 class="columna-titulo">Envíanos un mensaje</h2>
+
+                <div class="formulario-contacto">
+                    <input type="text" id="nombreContacto" placeholder="Nombre completo">
+                    <input type="email" id="correoContacto" placeholder="Correo electrónico">
+                    <input type="text" id="asuntoContacto" placeholder="Asunto">
+                    <textarea id="mensajeContacto" rows="5" placeholder="Escribe aquí tu mensaje..."></textarea>
+
+                    <button type="button" onclick="enviarWhatsAppContacto()">
+                        Enviar mensaje por WhatsApp
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL DE REGISTRO -->
+    <div class="modal" id="modalRegistro">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" id="cerrarModalRegistro">&times;</span>
+            <h2 class="titulo-marca">Únete a LUNARA</h2>
+            <p class="modal-sub">Regístrate para acceder a beneficios y promociones exclusivas.</p>
+            
+            <form id="formRegistroPublico">
+                <div class="campo">
+                    <label>Nombre Completo *</label>
+                    <input type="text" id="regNombre" required placeholder="Tus nombres y apellidos">
+                </div>
+                
+                <div class="fila-doble">
+                    <div class="campo">
+                        <label>WhatsApp *</label>
+                        <input type="tel" id="regTelefono" required placeholder="999999999">
+                    </div>
+                    <div class="campo">
+                        <label>Correo *</label>
+                        <input type="email" id="regCorreo" required placeholder="correo@ejemplo.com">
+                    </div>
+                </div>
+
+                <div class="fila-triple">
+                    <div class="campo">
+                        <label>Departamento</label>
+                        <input type="text" id="regDepartamento" placeholder="Ej. Lima">
+                    </div>
+                    <div class="campo">
+                        <label>Provincia</label>
+                        <input type="text" id="regProvincia" placeholder="Ej. Lima">
+                    </div>
+                    <div class="campo">
+                        <label>Distrito</label>
+                        <input type="text" id="regDistrito" placeholder="Ej. Miraflores">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label>Dirección (Opcional)</label>
+                    <input type="text" id="regDireccion" placeholder="Calle, número, dpto.">
+                </div>
+
+                <div class="checkbox">
+                    <input type="checkbox" id="regPromociones" checked>
+                    <label for="regPromociones">Acepto recibir promociones y novedades.</label>
+                </div>
+
+                <button type="submit" class="btn-registrar">Completar Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-col marca">
+            <h2 class="titulo-marca">LUNARA</h2>
+            <p>
+                Moda que refleja tu esencia. Diseños pensados para acompañar tu estilo con elegancia y distinción.
+            </p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Navegación</h3>
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Síguenos</h3>
+            <a href="https://wa.me/51938549752" target="_blank">WhatsApp</a>
+            <a href="https://www.instagram.com/lunaratutiendafavorita?igsh=YXRoZDdqOGp0ZTBt" target="_blank">Instagram</a>
+            <a href="https://www.facebook.com/share/1Ex3nrZ1Z1/" target="_blank">Facebook</a>
+            <a href="https://www.tiktok.com/@lunara4807?_r=1&_t=ZS-98Q7eq26KFk" target="_blank">TikTok</a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        window.onload = function() {
+            if (typeof actualizarContadorCarrito === 'function') {
+                actualizarContadorCarrito();
+            }
+
+            const clientesGuardados = JSON.parse(localStorage.getItem('clientes')) || [];
+            if (clientesGuardados.length > 0) {
+                document.getElementById('btnAbrirRegistro').style.display = 'none';
+            }
+
+            cargarDatosContactoAdmin();
+        };
+
+        function cargarDatosContactoAdmin() {
+            try {
+                const datosGuardados = localStorage.getItem('lunara_contacto');
+                if (datosGuardados) {
+                    const datos = JSON.parse(datosGuardados);
+                    if(datos.gmail) {
+                        const correoElem = document.querySelector('.lista-contactos .item-contacto:last-child p');
+                        if(correoElem) correoElem.innerText = datos.gmail;
+                    }
+                }
+            } catch (error) {
+                console.error("Error al sincronizar contacto:", error);
+            }
+        }
+
+        window.addEventListener('storage', function(e) {
+            if (e.key === 'lunara_contacto') {
+                cargarDatosContactoAdmin();
+            }
+        });
+
+        const modalRegistro = document.getElementById('modalRegistro');
+        const btnAbrirRegistro = document.getElementById('btnAbrirRegistro');
+        const cerrarModalRegistro = document.getElementById('cerrarModalRegistro');
+
+        btnAbrirRegistro?.addEventListener('click', () => modalRegistro.classList.add('activo'));
+        cerrarModalRegistro?.addEventListener('click', () => modalRegistro.classList.remove('activo'));
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modalRegistro) modalRegistro.classList.remove('activo');
+        });
+
+        document.getElementById('formRegistroPublico')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const nuevoCliente = {
+                id: 'CLI-' + Date.now().toString().slice(-4),
+                nombre: document.getElementById('regNombre').value.trim(),
+                telefono: document.getElementById('regTelefono').value.trim(),
+                correo: document.getElementById('regCorreo').value.trim(),
+                departamento: document.getElementById('regDepartamento').value.trim(),
+                provincia: document.getElementById('regProvincia').value.trim(),
+                distrito: document.getElementById('regDistrito').value.trim(),
+                direccion: document.getElementById('regDireccion').value.trim(),
+                aceptaPromociones: document.getElementById('regPromociones').checked,
+                fechaRegistro: new Date().toLocaleDateString('es-PE'),
+                estado: 'Activo'
+            };
+
+            let clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+            clientes.push(nuevoCliente);
+            localStorage.setItem('clientes', JSON.stringify(clientes));
+
+            alert('Registro exitoso. Ya eres parte de LUNARA.');
+            modalRegistro.classList.remove('activo');
+            this.reset();
+            document.getElementById('btnAbrirRegistro').style.display = 'none';
+        });
+
+        function enviarWhatsAppContacto() {
+            const nombre = document.getElementById('nombreContacto').value.trim();
+            const correo = document.getElementById('correoContacto').value.trim();
+            const asunto = document.getElementById('asuntoContacto').value.trim();
+            const mensaje = document.getElementById('mensajeContacto').value.trim();
+
+            if(!nombre || !mensaje){
+                alert("Por favor completa tu nombre y el mensaje.");
+                return;
+            }
+
+            const texto = `Hola LUNARA. Mi nombre es: ${nombre}
+Correo: ${correo || 'No indicado'}
+Asunto: ${asunto || 'Consulta general'}
+Mensaje: ${mensaje}`;
+            
+            let numeroWhatsApp = "51938549752";
+            try {
+                const datosContacto = JSON.parse(localStorage.getItem('lunara_contacto'));
+                if(datosContacto && datosContacto.whatsappNumero) {
+                    numeroWhatsApp = datosContacto.whatsappNumero;
+                }
+            } catch(e) {}
+
+            window.open(`https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`, '_blank');
+        }
+    </script>
+
+</body>
+</html>

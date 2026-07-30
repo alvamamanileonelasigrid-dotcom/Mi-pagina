@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | LUNARA</title>
+<link rel="icon" type="image/png" href="imagenes/icono-lunara.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        :root {
+            --fondo-pagina: #F8F5F0;
+            --texto-oscuro: #5C2433;
+            --texto-claro: #997A83;
+            --boton-rosa: #F4C5D7;
+            --boton-rosa-oscuro: #E981A4;
+            --borde-suave: #EBE5E0;
+            --blanco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+
+        .titulo-marca {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .checkout-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: var(--blanco);
+            padding: 40px;
+            border: 1px solid var(--borde-suave);
+            border-radius: 12px;
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--texto-oscuro);
+            margin-bottom: 35px;
+            font-size: 28px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+        .checkout-section {
+            margin-bottom: 35px;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--borde-suave);
+        }
+
+        .checkout-section h2 {
+            font-size: 17px;
+            margin-bottom: 18px;
+            color: var(--texto-oscuro);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .resumen-pedido {
+            background: var(--fondo-pagina);
+            padding: 20px;
+            max-height: 260px;
+            overflow-y: auto;
+            border: 1px solid var(--borde-suave);
+            border-radius: 8px;
+        }
+
+        .item-carrito {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--borde-suave);
+            font-size: 14px;
+        }
+
+        .item-carrito:last-child { border-bottom: none; }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .item-detalles {
+            font-size: 12px;
+            color: var(--texto-claro);
+        }
+
+        .resumen-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-top: 20px;
+            font-size: 20px;
+            color: var(--texto-oscuro);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .form-group { margin-bottom: 16px; }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: var(--texto-oscuro);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid var(--borde-suave);
+            background: var(--fondo-pagina);
+            font-size: 14px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            border-radius: 8px;
+            transition: border-color 0.25s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: var(--boton-rosa-oscuro);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+
+        .opciones-lista {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .opcion-card {
+            border: 1px solid var(--borde-suave);
+            padding: 16px 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-radius: 8px;
+            transition: all 0.25s ease;
+        }
+
+        .opcion-card:hover { 
+            border-color: var(--boton-rosa-oscuro); 
+            background: rgba(244, 197, 215, 0.15); 
+        }
+
+        .opcion-card input { accent-color: var(--boton-rosa-oscuro); }
+
+        #datosEnvioExtra, #infoPagoDetalle {
+            margin-top: 18px;
+            padding: 18px;
+            background: var(--fondo-pagina);
+            border: 1px solid var(--borde-suave);
+            border-radius: 8px;
+            display: none;
+        }
+
+        .info-punto-fijo, .info-nota {
+            font-size: 13px;
+            color: var(--texto-claro);
+            line-height: 1.6;
+            background: var(--blanco);
+            padding: 14px;
+            border: 1px solid var(--borde-suave);
+            border-radius: 6px;
+            margin-top: 12px;
+        }
+
+        .info-banco { 
+            font-size: 14px; 
+            line-height: 1.7; 
+        }
+
+        .botones-accion {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-pregunta {
+            width: 100%;
+            background: var(--blanco);
+            color: var(--boton-rosa-oscuro);
+            border: 2px solid var(--boton-rosa-oscuro);
+            padding: 14px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .btn-pregunta:hover {
+            background: var(--boton-rosa);
+            color: var(--texto-oscuro);
+            transform: translateY(-2px);
+        }
+
+        .btn-principal {
+            width: 100%;
+            background: linear-gradient(135deg, var(--boton-rosa-oscuro), var(--boton-rosa));
+            color: var(--blanco);
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            cursor: pointer;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 8px 25px rgba(233, 129, 164, 0.15);
+        }
+
+        .btn-principal:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(233, 129, 164, 0.25);
+        }
+
+        #vistaExito { display: none; text-align: center; }
+
+        .icono-exito {
+            font-size: 65px;
+            color: var(--boton-rosa-oscuro);
+            margin-bottom: 20px;
+            animation: bounce 1s ease infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        .subtitulo-exito {
+            font-size: 15px;
+            color: var(--texto-claro);
+            margin-bottom: 30px;
+            line-height: 1.7;
+        }
+
+        .pedido-card {
+            background: var(--fondo-pagina);
+            border: 1px solid var(--borde-suave);
+            padding: 25px;
+            margin-bottom: 25px;
+            text-align: left;
+            border-radius: 8px;
+        }
+
+        .pedido-card h3 {
+            font-size: 16px;
+            color: var(--texto-oscuro);
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--borde-suave);
+            padding-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .pedido-info-linea {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .pedido-info-linea strong { color: var(--boton-rosa-oscuro); font-weight: 600; }
+
+        .estado-verificacion {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: #fff3cd;
+            color: #856404;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 25px;
+            border: 1px solid #ffeeba;
+        }
+
+        .nota-importante {
+            font-size: 13px;
+            color: var(--texto-oscuro);
+            background: #e7f4fe;
+            border-left: 4px solid #2196F3;
+            padding: 14px 16px;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            border-radius: 4px;
+        }
+
+        .btn-whatsapp {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            width: 100%;
+            background-color: #25d366;
+            color: var(--blanco);
+            border: none;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe5d;
+            transform: translateY(-1px);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(92, 36, 51, 0.45);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.activo {
+            display: flex;
+            animation: aparecer 0.3s ease;
+        }
+
+        @keyframes aparecer {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-contenido {
+            background: var(--blanco);
+            padding: 35px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            border: 1px solid var(--borde-suave);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 18px;
+            right: 22px;
+            font-size: 28px;
+            cursor: pointer;
+            color: var(--texto-claro);
+            transition: all 0.25s ease;
+            line-height: 1;
+        }
+
+        .cerrar-modal:hover {
+            color: var(--boton-rosa-oscuro);
+            transform: rotate(90deg);
+        }
+
+        .modal-contenido h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--texto-oscuro);
+        }
+
+        .modal-sub {
+            color: var(--texto-claro);
+            font-size: 13px;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+            .checkout-container { padding: 25px 20px; margin: 20px 15px; }
+            h1 { font-size: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="checkout-container">
+        <div id="vistaCheckout">
+            <h1 class="titulo-marca">Finalizar Compra</h1>
+            <form id="formCheckout">
+                <div class="checkout-section">
+                    <h2>Resumen de tu pedido</h2>
+                    <div class="resumen-pedido" id="listaProductosCheckout"></div>
+                    <div class="resumen-total">
+                        <span>Total a pagar:</span>
+                        <span id="totalCheckout">S/ 0.00</span>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>Tus datos</h2>
+                    <div class="form-group">
+                        <label>Nombre completo *</label>
+                        <input type="text" id="clienteNombre" required placeholder="Tu nombre y apellidos">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>WhatsApp *</label>
+                            <input type="tel" id="clienteTelefono" required placeholder="987 654 321">
+                        </div>
+                        <div class="form-group">
+                            <label>DNI / Documento (opcional)</label>
+                            <input type="text" id="clienteDni" placeholder="Número de documento">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo electrónico</label>
+                        <input type="email" id="clienteCorreo" placeholder="tu@correo.com">
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>Forma de entrega *</h2>
+                    <div class="opciones-lista">
+                        <label class="opcion-card">
+                            <input type="radio" name="tipoEnvio" value="Delivery" data-costo="0" onchange="cambiarEnvio()">
+                            <div><strong>Delivery</strong><br><small>Coordinamos la entrega a tu dirección</small></div>
+                        </label>
+                        <label class="opcion-card">
+                            <input type="radio" name="tipoEnvio" value="Agencia" data-costo="0" onchange="cambiarEnvio()">
+                            <div><strong>Envío por agencia</strong><br><small>Envío a nivel nacional</small></div>
+                        </label>
+                        <label class="opcion-card">
+                            <input type="radio" name="tipoEnvio" value="Punto de encuentro" data-costo="0" onchange="cambiarEnvio()">
+                            <div><strong>Punto de encuentro</strong><small>Zona céntrica de Arequipa</small></div>
+                        </label>
+                    </div>
+                    <div id="datosEnvioExtra"></div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>Método de pago *</h2>
+                    <div class="opciones-lista" id="listaMetodosPago"></div>
+                    <div id="infoPagoDetalle">
+                        <div class="metodo-pago qr-seccion" id="bloqueQR" style="display: none; margin-top:18px;">
+                            <h3 style="font-size:15px; margin-bottom:12px;">Paga con Yape / Plin / Transferencia</h3>
+                            <div class="contenedor-qr" style="display:flex; gap:20px; align-items:center; flex-wrap:wrap;">
+                                <div class="qr-caja" style="flex:1; min-width:180px;">
+                                    <img src="imagenes/qr-lunara.png" alt="Código QR de pago Lunara" class="imagen-qr" style="width:100%; border:1px solid var(--borde-suave); border-radius:8px;">
+                                </div>
+                                <div class="datos-qr" style="flex:1.5;">
+                                    <p><strong>Escanea el código</strong></p>
+                                    <p>Nombre: <span id="nombre-qr">Lunara Boutique</span></p>
+                                    <p>Teléfono: <span id="tel-qr">938 549 752</span></p>
+                                    <p class="monto-qr">Monto a pagar: <span id="monto-qr">S/ 0.00</span></p>
+                                    <p class="nota-qr" style="font-size:12px; color:var(--texto-claro);">No olvides indicar el número de pedido en el concepto de pago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-section">
+                    <h2>Comprobante de pago</h2>
+                    <div class="form-group">
+                        <label>Sube tu comprobante *</label>
+                        <input type="file" id="comprobanteArchivo" accept="image/*" required style="padding:8px 0;">
+                        <small style="color:var(--texto-claro); font-size:12px;">Formatos permitidos: JPG, PNG | Peso máximo: 5MB</small>
+                    </div>
+                </div>
+
+                <div class="botones-accion">
+                    <button type="button" class="btn-pregunta" onclick="abrirModalConsulta()">
+                        <i class="fa-brands fa-whatsapp"></i> Tengo una pregunta
+                    </button>
+                    <button id="btnConfirmarPedido" class="btn-principal">Confirmar Pedido</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="vistaExito">
+            <div class="icono-exito"><i class="fa-solid fa-circle-check"></i></div>
+            <h1 class="titulo-marca">Pedido registrado con éxito</h1>
+            <div class="subtitulo-exito">
+                Hemos recibido tu solicitud y el comprobante de pago.<br>
+                Nos pondremos en contacto contigo muy pronto para confirmar todos los detalles.
+            </div>
+            <div class="pedido-card">
+                <h3>Resumen del pedido</h3>
+                <div class="pedido-info-linea"><span>Número de pedido:</span><strong id="lblIdPedido">-</strong></div>
+                <div class="pedido-info-linea"><span>Cliente:</span><strong id="lblCliente">-</strong></div>
+                <div class="pedido-info-linea"><span>Total:</span><strong id="lblTotal">-</strong></div>
+                <div class="pedido-info-linea"><span>Forma de pago:</span><strong id="lblMetodoPago">-</strong></div>
+            </div>
+            <div class="estado-verificacion"><i class="fa-solid fa-clock"></i> Estamos revisando tu comprobante de pago</div>
+            <div class="nota-importante">
+                Importante: Al presionar el botón siguiente, podrás enviarnos un mensaje con todos los datos de tu pedido para que tengas una copia y podamos confirmar lo antes posible.
+            </div>
+            <a id="btnEnviarWs" href="#" target="_blank" class="btn-whatsapp">
+                <i class="fa-brands fa-whatsapp"></i> Enviar por WhatsApp
+            </a>
+        </div>
+    </div>
+
+    <div class="modal" id="modalConsulta">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" id="cerrarModalConsulta">&times;</span>
+            <h2>¿Tienes alguna duda?</h2>
+            <p class="modal-sub">Escribe tu consulta y te enviaremos todos los datos que ya llenaste por WhatsApp.</p>
+            
+            <div class="form-group">
+                <textarea id="textoConsultaCheckout" rows="4" placeholder="Ej: ¿Cuánto tarda en llegar? ¿Tienen cambio de talla?"></textarea>
+            </div>
+
+            <button type="button" class="btn-whatsapp" onclick="enviarConsultaCheckout()">
+                <i class="fa-brands fa-whatsapp"></i> Enviar consulta
+            </button>
+        </div>
+    </div>
+
+    <script>
+       // ✅ CÓDIGO CORREGIDO AL INICIO DE checkout.html
+let carrito = [];
+
+const compraDirecta = sessionStorage.getItem("compraDirecta");
+
+if (compraDirecta) {
+    try {
+        // Compra directa = 1 producto, siempre seleccionado
+        carrito = [JSON.parse(compraDirecta)];
+        sessionStorage.removeItem("compraDirecta");
+    } catch {
+        carrito = [];
+    }
+} else {
+    try {
+        // Leemos SOLO los productos que guardamos como seleccionados
+        carrito = JSON.parse(localStorage.getItem("carritoCheckout")) || [];
+    } catch {
+        carrito = [];
+    }
+}
+
+let costoEnvioActual = 0.00;
+const NUMERO_WHATSAPP = "51938549752";
+        // ✅ CARGA MÉTODOS DE PAGO DEL ADMIN
+        function cargarMetodosPago() {
+            const metodosGuardados = JSON.parse(localStorage.getItem("metodosPago")) || {};
+            const metodosPorDefecto = {
+                yape: {activo:true, numero:"938549752", titular:"LUNARA"},
+                plin: {activo:true, numero:"938549752", titular:"LUNARA"},
+                bcp: {activo:false, titular:"", numero:"", cci:""},
+                bbva: {activo:false, titular:"", numero:"", cci:""},
+                interbank: {activo:false, titular:"", numero:"", cci:""}
+            };
+
+            const metodos = {...metodosPorDefecto, ...metodosGuardados};
+            const contenedor = document.getElementById("listaMetodosPago");
+            if (!contenedor) return;
+            contenedor.innerHTML = "";
+
+            Object.entries(metodos).forEach(([clave, datos]) => {
+                if (!datos.activo) return;
+                const nombre = clave.charAt(0).toUpperCase() + clave.slice(1);
+                contenedor.innerHTML += `
+                    <label class="opcion-card">
+                        <input type="radio" name="metodoPago" value="${nombre}" onchange="cambiarPago()">
+                        <div><strong>${nombre}</strong></div>
+                    </label>
+                `;
+            });
+        }
+
+        // ✅ MUESTRA DATOS Y QR ACTUALIZADOS
+        function cambiarPago() {
+            const radioPago = document.querySelector('input[name="metodoPago"]:checked');
+            if (!radioPago) return;
+            
+            const metodo = radioPago.value;
+            const clave = metodo.toLowerCase();
+            const contenedor = document.getElementById("infoPagoDetalle");
+            const bloqueQR = document.getElementById("bloqueQR");
+            if (!contenedor) return;
+
+            const datosPago = JSON.parse(localStorage.getItem("metodosPago")) || {};
+            const datos = datosPago[clave] || {};
+
+            contenedor.style.display = "block";
+
+            if (clave === "yape" || clave === "plin") {
+                contenedor.innerHTML = `
+                    <div class="info-banco">
+                        <p><strong>${metodo}</strong></p>
+                        <p>Número: ${datos.numero || "938 549 752"}</p>
+                        <p>Titular: ${datos.titular || "LUNARA"}</p>
+                    </div>
+                `;
+                if (bloqueQR) {
+                    bloqueQR.style.display = "block";
+                    document.getElementById("tel-qr").textContent = datos.numero || "938 549 752";
+                    document.getElementById("nombre-qr").textContent = datos.titular || "LUNARA";
+                }
+            } else {
+                contenedor.innerHTML = `
+                    <div class="info-banco">
+                        <p><strong>Banco ${metodo}</strong></p>
+                        <p>Titular: ${datos.titular || "LUNARA"}</p>
+                        <p>Número de cuenta: ${datos.numero || "---"}</p>
+                        <p>Código CCI: ${datos.cci || "---"}</p>
+                    </div>
+                `;
+                if (bloqueQR) bloqueQR.style.display = "none";
+            }
+        }
+
+        function obtenerDetalleEntrega() {
+            const tipo = document.querySelector('input[name="tipoEnvio"]:checked')?.value || "No elegido";
+            let detalle = `Tipo: ${tipo}`;
+            if (tipo === "Delivery") {
+                const dir = document.getElementById("envioDireccion")?.value.trim() || "Sin indicar";
+                const ref = document.getElementById("envioReferencia")?.value.trim() || "Sin indicar";
+                detalle += `\n- Dirección: ${dir}\n- Referencia: ${ref}`;
+            } else if (tipo === "Agencia") {
+                const age = document.getElementById("envioAgencia")?.value.trim() || "Sin indicar";
+                const ciu = document.getElementById("envioDestino")?.value.trim() || "Sin indicar";
+                detalle += `\n- Agencia: ${age}\n- Ciudad destino: ${ciu}`;
+            } else if (tipo === "Punto de encuentro") {
+                const lug = document.getElementById("envioPunto")?.value || "Sin indicar";
+                detalle += `\n- Lugar: ${lug}`;
+            }
+            return detalle;
+        }
+
+        function formatearProductos() {
+            let texto = "";
+            carrito.forEach(item => {
+                let linea = `- ${item.nombre}`;
+                if (item.codigo) linea += ` | Código: ${item.codigo}`;
+                if (item.color) linea += ` | Color: ${item.color}`;
+                if (item.talla) linea += ` | Talla: ${item.talla}`;
+                linea += ` | Cantidad: ${item.cantidad || 1} | S/ ${(Number(item.precio) * (item.cantidad || 1)).toFixed(2)}`;
+                texto += linea + "\n";
+            });
+            return texto.trim();
+        }
+
+        // ✅ GUARDA EXACTAMENTE DONDE LEE EL ADMIN: pedidosVentas
+        function guardarPedidoSeguro(nuevoPedido) {
+            const CLAVE = "pedidosVentas";
+            try {
+                let pedidos = JSON.parse(localStorage.getItem(CLAVE)) || [];
+                localStorage.removeItem("pedidos");
+                if (pedidos.length > 50) pedidos = pedidos.slice(-50);
+                pedidos.push(nuevoPedido);
+                localStorage.setItem(CLAVE, JSON.stringify(pedidos));
+                return true;
+            } catch (error) {
+                console.error("Error guardando:", error);
+                localStorage.setItem(CLAVE, JSON.stringify([nuevoPedido]));
+                return true;
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            cargarMetodosPago();
+            cargarResumenCarrito();
+
+            const clientes = JSON.parse(localStorage.getItem("clientes")) || [];
+            if (clientes.length > 0) {
+                const ultimo = clientes[clientes.length - 1];
+                document.getElementById("clienteNombre").value = ultimo.nombre || "";
+                document.getElementById("clienteTelefono").value = ultimo.telefono || "";
+                document.getElementById("clienteCorreo").value = ultimo.correo || "";
+            }
+
+            document.getElementById("formCheckout")?.addEventListener("submit", procesarPedido);
+
+            document.getElementById("cerrarModalConsulta")?.addEventListener("click", () => {
+                document.getElementById("modalConsulta").classList.remove("activo");
+            });
+            window.addEventListener("click", e => {
+                if (e.target === document.getElementById("modalConsulta")) {
+                    document.getElementById("modalConsulta").classList.remove("activo");
+                }
+            });
+        });
+
+        function cargarResumenCarrito() {
+            const contenedor = document.getElementById("listaProductosCheckout");
+            if (!contenedor) return;
+            if (carrito.length === 0) {
+                contenedor.innerHTML = "<p style='text-align:center;color:var(--texto-claro);'>Tu carrito está vacío.</p>";
+                document.getElementById("totalCheckout").textContent = "S/ 0.00";
+                return;
+            }
+            contenedor.innerHTML = "";
+            let subtotal = 0;
+            carrito.forEach(item => {
+                const totalItem = (Number(item.precio) || 0) * (Number(item.cantidad) || 1);
+                subtotal += totalItem;
+                contenedor.innerHTML += `
+                    <div class="item-carrito">
+                        <div class="item-info">
+                            <strong>${item.nombre}</strong>
+                            <span class="item-detalles">
+                                ${item.codigo?`Código: ${item.codigo} | `:""}
+                                ${item.color?`Color: ${item.color} | `:""}
+                                ${item.talla?`Talla: ${item.talla} | `:""}
+                                Cantidad: ${item.cantidad||1}
+                            </span>
+                        </div>
+                        <span>S/ ${totalItem.toFixed(2)}</span>
+                    </div>
+                `;
+            });
+            const totalFinal = subtotal + costoEnvioActual;
+            document.getElementById("totalCheckout").textContent = `S/ ${totalFinal.toFixed(2)}`;
+            document.getElementById("monto-qr").textContent = `S/ ${totalFinal.toFixed(2)}`;
+        }
+
+        function cambiarEnvio() {
+            const sel = document.querySelector('input[name="tipoEnvio"]:checked');
+            if (!sel) return;
+            costoEnvioActual = Number(sel.dataset.costo) || 0;
+            const extra = document.getElementById("datosEnvioExtra");
+            extra.style.display = "block";
+            if (sel.value === "Delivery") {
+                extra.innerHTML = `
+                    <div class="form-group"><label>Dirección exacta *</label><input type="text" id="envioDireccion" required></div>
+                    <div class="form-group"><label>Referencia</label><input type="text" id="envioReferencia"></div>
+                    <div class="info-nota">El costo final se confirma al coordinar la entrega.</div>
+                `;
+            } else if (sel.value === "Agencia") {
+                extra.innerHTML = `
+                    <div class="form-group"><label>Agencia de envío *</label><input type="text" id="envioAgencia" required></div>
+                    <div class="form-group"><label>Ciudad de destino *</label><input type="text" id="envioDestino" required></div>
+                `;
+            } else if (sel.value === "Punto de encuentro") {
+                extra.innerHTML = `
+                    <div class="form-group"><label>Lugar acordado *</label><select id="envioPunto" required>
+                        <option value="">Seleccionar</option>
+                        <option>Plaza de Armas - 1:30 pm</option>
+                        <option>Colegio Padre Pérez de Guereñu</option>
+                        <option>Parque Lambramani</option>
+                    </select></div>
+                `;
+            }
+            cargarResumenCarrito();
+        }
+
+        function abrirModalConsulta() {
+            if (carrito.length === 0) return alert("Tu carrito está vacío.");
+            document.getElementById("modalConsulta").classList.add("activo");
+        }
+
+        function enviarConsultaCheckout() {
+            const duda = document.getElementById("textoConsultaCheckout").value.trim();
+            if (!duda) return alert("Escribe tu consulta por favor.");
+            const mensaje = `Hola LUNARA, tengo una duda sobre mi pedido.
+
+- Nombre: ${document.getElementById("clienteNombre").value.trim() || "No indicado"}
+- Teléfono: ${document.getElementById("clienteTelefono").value.trim() || "No indicado"}
+- Total: ${document.getElementById("totalCheckout").textContent}
+- Entrega:
+${obtenerDetalleEntrega().replace(/^/gm, '  ')}
+- Pago: ${document.querySelector('input[name="metodoPago"]:checked')?.value || "No elegido"}
+
+Productos:
+${formatearProductos()}
+
+Consulta: ${duda}`;
+            window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensaje)}`);
+            document.getElementById("modalConsulta").classList.remove("activo");
+        }
+
+        function procesarPedido(e) {
+            e.preventDefault();
+            if (carrito.length === 0) return alert("Carrito vacío.");
+            if (!document.querySelector('input[name="tipoEnvio"]:checked')) return alert("Elige forma de entrega.");
+            if (!document.querySelector('input[name="metodoPago"]:checked')) return alert("Elige método de pago.");
+
+            const archivo = document.getElementById("comprobanteArchivo").files[0];
+            if (!archivo) return alert("Adjunta comprobante.");
+            if (archivo.size > 1048576) return alert("Imagen muy pesada (máx 1MB).");
+
+            const numPed = `PED-${new Date().getFullYear()}-${Date.now().toString().slice(-6)}`;
+            const subtotal = carrito.reduce((s,i) => s + ((Number(i.precio)||0)*(Number(i.cantidad)||1)), 0);
+            const total = subtotal + costoEnvioActual;
+            const detalleEntrega = obtenerDetalleEntrega();
+            const listaProductos = formatearProductos();
+
+            const lector = new FileReader();
+            lector.onload = res => {
+                // ✅ ESTRUCTURA EXACTA QUE LEE EL PANEL ADMINISTRATIVO
+                const nuevoPedido = {
+                    idPedido: numPed,
+                    fecha: new Date().toLocaleDateString("es-PE"),
+                    cliente: document.getElementById("clienteNombre").value.trim(),
+                    telefono: document.getElementById("clienteTelefono").value.trim(),
+                    correo: document.getElementById("clienteCorreo").value.trim(),
+                    dni: document.getElementById("clienteDni").value.trim(),
+                    items: carrito.map(p => ({
+                        nombre: p.nombre,
+                        codigo: p.codigo || "",
+                        color: p.color || "",
+                        talla: p.talla || "",
+                        cantidad: p.cantidad || 1,
+                        precio: p.precio,
+                        subtotal: Number(p.precio) * (p.cantidad || 1)
+                    })),
+                    total: total,
+                    tipoEnvio: document.querySelector('input[name="tipoEnvio"]:checked').value,
+                    direccion: detalleEntrega,
+                    costoEnvio: costoEnvioActual,
+                    metodoPago: document.querySelector('input[name="metodoPago"]:checked').value,
+                    comprobanteImagen: res.target.result,
+                    estado: "Pendiente"
+                };
+
+                guardarPedidoSeguro(nuevoPedido);
+                localStorage.removeItem("carrito");
+
+                document.getElementById("vistaCheckout").style.display = "none";
+                document.getElementById("vistaExito").style.display = "block";
+                document.getElementById("lblIdPedido").textContent = numPed;
+                document.getElementById("lblCliente").textContent = nuevoPedido.cliente;
+                document.getElementById("lblTotal").textContent = `S/ ${total.toFixed(2)}`;
+                document.getElementById("lblMetodoPago").textContent = nuevoPedido.metodoPago;
+
+                const textoWs = `Hola LUNARA. Les comunico que he realizado mi pedido.
+
+Número de pedido: ${numPed}
+Cliente: ${nuevoPedido.cliente}
+Total: S/ ${total.toFixed(2)}
+Entrega:
+${detalleEntrega.replace(/^/gm, '  ')}
+Pago: ${nuevoPedido.metodoPago}
+
+Productos:
+${listaProductos}
+
+Ya adjunté mi comprobante. Quedo atento. Saludos.`;
+                document.getElementById("btnEnviarWs").href = `https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(textoWs)}`;
+            };
+            lector.readAsDataURL(archivo);
+        }
+    </script>
+</body>
+</html>

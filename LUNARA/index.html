@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNARA</title>
+    <link rel="icon" type="image/png" href="imagenes/icono-lunara.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        :root {
+            --fondo-pagina: #F8F5F0;
+            --texto-oscuro: #5C2433;
+            --texto-claro: #997A83;
+            --boton-rosa: #F4C5D7;
+            --boton-rosa-oscuro: #E981A4;
+            --borde-suave: #EBE5E0;
+            --blanco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+        }
+
+        .titulo-marca {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==================== CABECERA ==================== */
+        .header {
+            background: var(--blanco);
+            padding: 20px 50px;
+            border-bottom: 1px solid var(--borde-suave);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--texto-oscuro);
+        }
+
+        .buscador input {
+            padding: 10px 18px;
+            border: 1px solid var(--borde-suave);
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            outline: none;
+            width: 260px;
+            background: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+        }
+
+        .buscador input:focus {
+            border-color: var(--boton-rosa-oscuro);
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .menu a {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--texto-oscuro);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .menu a:hover, .menu a.activo {
+            color: var(--boton-rosa-oscuro);
+        }
+
+        .btn-registro-moderno {
+            background: var(--boton-rosa);
+            color: var(--texto-oscuro);
+            border: 1px solid var(--borde-suave);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-registro-moderno:hover {
+            background: var(--boton-rosa-oscuro);
+            color: var(--blanco);
+            transform: translateY(-1px);
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--texto-oscuro);
+        }
+
+        .usuario i {
+            font-size: 20px;
+            color: var(--boton-rosa-oscuro);
+        }
+
+        #contadorCarrito {
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        /* ==================== HERO ==================== */
+        .contenido-centro {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 50px 0 50px;
+        }
+
+        .hero {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+            margin-bottom: 70px;
+        }
+
+        .hero-texto h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--texto-oscuro);
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .hero-texto p {
+            font-size: 15px;
+            color: var(--texto-claro);
+            margin-bottom: 25px;
+        }
+
+        .hero-texto button {
+            background: var(--boton-rosa);
+            color: var(--texto-oscuro);
+            border: none;
+            padding: 14px 32px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .hero-texto button:hover {
+            background: var(--boton-rosa-oscuro);
+            color: var(--blanco);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(233, 129, 164, 0.25);
+        }
+
+        .hero-imagen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        #heroImagen {
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+            border-radius: 18px;
+            border: 1px solid var(--borde-suave);
+            transition: all 0.3s ease;
+        }
+
+          /* ==================== CATEGORÍAS ==================== */
+
+.categorias {
+    margin-bottom: 80px;
+    text-align: center;
+}
+
+.categorias h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--texto-oscuro);
+    margin-bottom: 40px;
+}
+
+.categorias-lista {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+
+.categoria-item {
+    width: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    cursor: pointer;
+    border: none;
+    padding: 0;
+    color: var(--texto-oscuro);
+}
+
+/* CÍRCULO */
+
+.categoria-circulo {
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--blanco);
+    border: 3px solid var(--blanco);
+    box-shadow: 0 5px 18px rgba(92, 36, 51, 0.10);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.categoria-circulo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.45s ease;
+}
+
+/* EFECTO AL PASAR EL MOUSE */
+
+.categoria-item:hover .categoria-circulo {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(92, 36, 51, 0.16);
+}
+
+.categoria-item:hover .categoria-circulo img {
+    transform: scale(1.07);
+}
+
+/* NOMBRE */
+
+.categoria-nombre {
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--texto-oscuro);
+    transition: color 0.25s ease;
+}
+
+.categoria-item:hover .categoria-nombre {
+    color: var(--boton-rosa-oscuro);
+}
+
+/* ==================== CATEGORÍAS EN MÓVIL ==================== */
+
+@media (max-width: 768px) {
+
+    .categorias {
+        margin-bottom: 60px;
+    }
+
+    .categorias-lista {
+        gap: 30px 20px;
+    }
+
+    .categoria-item {
+        width: 120px;
+    }
+
+    .categoria-circulo {
+        width: 110px;
+        height: 110px;
+    }
+
+    .categoria-nombre {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .categorias-lista {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px 10px;
+    }
+
+    .categoria-item {
+        width: 100%;
+    }
+
+    .categoria-circulo {
+        width: 105px;
+        height: 105px;
+    }
+}
+
+        /* ==================== DESTACADOS ==================== */
+        .destacados h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--texto-oscuro);
+            margin-bottom: 35px;
+            text-align: center;
+        }
+        /* ==================== TARJETAS DE PRODUCTOS ==================== */
+
+.productos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    margin-top: 10px;
+}
+
+.producto-card {
+    background: var(--blanco);
+    border: 1px solid var(--borde-suave);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 18px rgba(92, 36, 51, 0.06);
+}
+
+.producto-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(92, 36, 51, 0.12);
+}
+
+.producto-imagen {
+    width: 100%;
+    height: 300px;
+    overflow: hidden;
+    background: var(--fondo-pagina);
+}
+
+.producto-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.producto-card:hover .producto-imagen img {
+    transform: scale(1.05);
+}
+
+.producto-info {
+    padding: 20px;
+}
+
+.producto-categoria {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--texto-claro);
+    margin-bottom: 5px;
+}
+
+.producto-nombre {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--texto-oscuro);
+    margin-bottom: 8px;
+}
+
+.producto-precio {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--boton-rosa-oscuro);
+    margin-bottom: 17px;
+}
+
+.producto-acciones {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-ver-producto,
+.btn-agregar-producto {
+    flex: 1;
+    padding: 11px 8px;
+    border-radius: 25px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-ver-producto {
+    background: transparent;
+    color: var(--texto-oscuro);
+    border: 1px solid var(--boton-rosa-oscuro);
+}
+
+.btn-ver-producto:hover {
+    background: var(--boton-rosa);
+    transform: translateY(-2px);
+}
+
+.btn-agregar-producto {
+    background: var(--boton-rosa);
+    color: var(--texto-oscuro);
+    border: 1px solid var(--boton-rosa);
+}
+
+.btn-agregar-producto:hover {
+    background: var(--boton-rosa-oscuro);
+    color: var(--blanco);
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE PRODUCTOS */
+
+@media (max-width: 1000px) {
+    .productos {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .productos {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+    }
+
+    .producto-imagen {
+        height: 250px;
+    }
+}
+
+@media (max-width: 480px) {
+    .productos {
+        grid-template-columns: 1fr;
+    }
+
+    .producto-imagen {
+        height: 320px;
+    }
+}
+
+        /* ==================== MODAL ==================== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(92, 36, 51, 0.4);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.activo {
+            display: flex;
+        }
+
+        .modal-contenido {
+            background: var(--blanco);
+            padding: 35px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 480px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            border: 1px solid var(--borde-suave);
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--texto-claro);
+            transition: color 0.25s ease;
+        }
+
+        .cerrar-modal:hover {
+            color: var(--boton-rosa-oscuro);
+        }
+
+        .modal-contenido h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: var(--texto-oscuro);
+        }
+
+        .modal-sub {
+            color: var(--texto-claro);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--texto-oscuro);
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--borde-suave);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+            background: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+            transition: border-color 0.25s ease;
+        }
+
+        .campo input:focus {
+            border-color: var(--boton-rosa-oscuro);
+        }
+
+        .fila-doble {
+            display: flex;
+            gap: 10px;
+        }
+
+        .fila-doble .campo {
+            flex: 1;
+        }
+
+        .fila-triple {
+            display: flex;
+            gap: 10px;
+        }
+
+        .fila-triple .campo {
+            flex: 1;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--boton-rosa-oscuro);
+        }
+
+        .checkbox label {
+            font-size: 13px;
+            color: var(--texto-oscuro);
+        }
+
+        .btn-registrar {
+            width: 100%;
+            background: var(--boton-rosa);
+            color: var(--texto-oscuro);
+            padding: 13px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-registrar:hover {
+            background: var(--boton-rosa-oscuro);
+            color: var(--blanco);
+            transform: translateY(-1px);
+        }
+
+        /* ==================== PIE DE PÁGINA ==================== */
+        .footer {
+            background: var(--blanco);
+            border-top: 1px solid var(--borde-suave);
+            padding: 45px 50px;
+            margin-top: 70px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 35px;
+        }
+
+        .footer-col h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--texto-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .footer-col h3 {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--texto-oscuro);
+            margin-bottom: 15px;
+        }
+
+        .footer-col p {
+            font-size: 14px;
+            color: var(--texto-claro);
+            line-height: 1.7;
+        }
+
+        .footer-col a {
+            display: block;
+            font-size: 14px;
+            color: var(--texto-claro);
+            text-decoration: none;
+            margin-bottom: 10px;
+            transition: color 0.25s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--boton-rosa-oscuro);
+        }
+
+        .footer-col small {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                padding: 20px 25px;
+            }
+            .menu {
+                gap: 20px;
+            }
+            .contenido-centro {
+                padding: 30px 25px 0 25px;
+            }
+            .hero {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                margin-bottom: 50px;
+            }
+            .hero-texto h1 {
+                font-size: 28px;
+            }
+           
+            .footer {
+                padding: 35px 25px;
+            }
+            .fila-triple {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h2 class="titulo-marca"><a href="index.html" style="text-decoration: none; color: inherit;">LUNARA</a></h2>
+        </div>
+
+
+
+        <nav class="menu">
+            <a href="index.html" class="activo">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+
+        <div class="acciones-header">
+            <button id="btnAbrirRegistro" class="btn-registro-moderno">
+                <i class="fa-solid fa-user-plus"></i> Regístrate
+            </button>
+            <a href="carrito.html" class="usuario">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="contadorCarrito">0</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="contenido-centro">
+        
+        <section class="hero">
+<div class="hero-texto">
+
+    <h1 id="heroTitulo" class="titulo-marca">
+        Moda minimalista para tu estilo
+    </h1>
+
+    <p id="heroSubtitulo" class="hero-eslogan">
+        Descubre la nueva colección LUNARA.
+    </p>
+
+    <p id="heroDescripcion" class="hero-descripcion">
+        Descubre una selección especial de moda y accesorios pensada para resaltar tu estilo y hacer de cada look algo único.
+    </p>
+
+    <button id="heroBoton" onclick="window.location.href='catalogo.html'">
+        Ver catálogo
+    </button>
+
+</div>
+
+<div class="hero-imagen">
+    <img id="heroImagen" src="imagenes/banner-default.jpg" alt="Banner">
+</div>
+</section>
+<section class="categorias">
+
+<h2 class="titulo-marca">Categorías</h2>
+
+<div class="categorias-lista">
+        <!-- ROPA -->
+        <div class="categoria-item" onclick="irCategoria('Ropa')">
+            <div class="categoria-circulo">
+                <img src="imagenes/categoria-ropa.jpg" alt="Ropa">
+            </div>
+            <span class="categoria-nombre">Ropa</span>
+        </div>
+
+        <!-- ACCESORIOS -->
+        <div class="categoria-item" onclick="irCategoria('Accesorios')">
+            <div class="categoria-circulo">
+                <img src="imagenes/categoria-accesorios.jpg" alt="Accesorios">
+            </div>
+            <span class="categoria-nombre">Accesorios</span>
+        </div>
+
+        <!-- BELLEZA -->
+        <!-- Internamente usamos Belleza para no romper el catálogo -->
+        <div class="categoria-item" onclick="irCategoria('Belleza')">
+            <div class="categoria-circulo">
+                <img src="imagenes/categoria-belleza.jpg" alt="belleza">
+            </div>
+           <span class="categoria-nombre">Belleza</span>
+        </div>
+
+        <!-- NIÑOS -->
+        <div class="categoria-item" onclick="irCategoria('Niños')">
+            <div class="categoria-circulo">
+                <img src="imagenes/categoria-ninos.jpg" alt="Niños">
+            </div>
+            <span class="categoria-nombre">Niños</span>
+        </div>
+
+        <!-- HOGAR -->
+        <div class="categoria-item" onclick="irCategoria('Hogar')">
+            <div class="categoria-circulo">
+                <img src="imagenes/categoria-hogar.jpg" alt="Hogar">
+            </div>
+            <span class="categoria-nombre">Hogar</span>
+        </div>
+
+    </div>
+
+</section>
+
+        <section class="destacados">
+            <h2 class="titulo-marca">Productos destacados</h2>
+            <div id="productosDestacados" class="productos"></div>
+        </section>
+    </div>
+
+    <!-- MODAL DE REGISTRO -->
+    <div class="modal" id="modalRegistro">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" id="cerrarModalRegistro">&times;</span>
+            <h2 class="titulo-marca">Únete a LUNARA</h2>
+            <p class="modal-sub">Regístrate para acceder a beneficios y promociones exclusivas.</p>
+            
+            <form id="formRegistroPublico">
+                <div class="campo">
+                    <label>Nombre Completo *</label>
+                    <input type="text" id="regNombre" required placeholder="Tus nombres y apellidos">
+                </div>
+                
+                <div class="fila-doble">
+                    <div class="campo">
+                        <label>WhatsApp *</label>
+                        <input type="tel" id="regTelefono" required placeholder="999999999">
+                    </div>
+                    <div class="campo">
+                        <label>Correo *</label>
+                        <input type="email" id="regCorreo" required placeholder="correo@ejemplo.com">
+                    </div>
+                </div>
+
+                <div class="fila-triple">
+                    <div class="campo">
+                        <label>Departamento</label>
+                        <input type="text" id="regDepartamento" placeholder="Ej. Lima">
+                    </div>
+                    <div class="campo">
+                        <label>Provincia</label>
+                        <input type="text" id="regProvincia" placeholder="Ej. Lima">
+                    </div>
+                    <div class="campo">
+                        <label>Distrito</label>
+                        <input type="text" id="regDistrito" placeholder="Ej. Miraflores">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label>Dirección (Opcional)</label>
+                    <input type="text" id="regDireccion" placeholder="Calle, número, dpto.">
+                </div>
+
+                <div class="checkbox">
+                    <input type="checkbox" id="regPromociones" checked>
+                    <label for="regPromociones">Acepto recibir promociones y novedades.</label>
+                </div>
+
+                <button type="submit" class="btn-registrar">Completar Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-col marca">
+            <h2 class="titulo-marca">✦ LUNARA ✦</h2>
+            <p>Moda que refleja tu esencia. Diseños pensados para acompañar tu estilo con elegancia.</p>
+        </div>
+
+        <div class="footer-col">
+            <h3>Navegación</h3>
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html">Catálogo</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+
+        <div class="footer-col">
+            <h3>Encuéntranos</h3>
+
+            <a id="linkWhatsapp" href="https://wa.me/51938549752" target="_blank">
+                WhatsApp
+                <small id="infoWhatsappFooter">938549752</small>
+            </a>
+
+            <a id="linkInstagram" href="https://www.instagram.com/lunaratutiendafavorita?igsh=YXRoZDdqOGp0ZTBt" target="_blank">
+                Instagram
+                <small id="infoInstagramFooter">@lunaratutiendafavorita</small>
+            </a>
+
+            <a id="linkFacebook" href="https://www.facebook.com/share/1Ex3nrZ1Z1/" target="_blank">
+                Facebook
+                <small id="infoFacebookFooter">LUNARA Oficial</small>
+            </a>
+
+            <a id="linkTikTok" href="https://www.tiktok.com/@lunara4807?_r=1&_t=ZS-98Q7eq26KFk" target="_blank">
+                TikTok
+                <small id="infoTikTokFooter">@lunara4807</small>
+            </a>
+
+            <a id="linkGmail" href="mailto:lunaratutiendafavorita@gmail.com">
+                Correo
+                <small id="infoCorreoFooter">lunaratutiendafavorita@gmail.com</small>
+            </a>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        const NUMERO_WHATSAPP_LUNARA = "51938549752";
+
+        // CARGA BANNER DESDE ADMIN
+function cargarBannerInicio() {
+
+    const config = JSON.parse(
+        localStorage.getItem("tiendaHero")
+    ) || {};
+
+    const titulo = document.getElementById("heroTitulo");
+    const subtitulo = document.getElementById("heroSubtitulo");
+    const descripcion = document.getElementById("heroDescripcion");
+    const boton = document.getElementById("heroBoton");
+    const imagen = document.getElementById("heroImagen");
+
+    // TÍTULO
+    if (titulo) {
+        titulo.textContent =
+            config.titulo || "Moda minimalista para tu estilo";
+    }
+
+    // SUBTÍTULO / ESLOGAN
+    if (subtitulo) {
+        subtitulo.textContent =
+            config.subtitulo || "Descubre la nueva colección LUNARA.";
+    }
+
+    // DESCRIPCIÓN
+    if (descripcion) {
+        descripcion.textContent =
+            config.descripcion || "";
+    }
+
+    // BOTÓN
+    if (boton) {
+        boton.textContent =
+            config.boton || "Ver catálogo";
+    }
+
+    // IMAGEN
+    if (imagen && config.imagenUrl) {
+        imagen.src = config.imagenUrl;
+    }
+
+    console.log("CONFIGURACIÓN DEL HERO:", config);
+}
+        function irCategoria(cat) {
+            localStorage.setItem("categoriaSeleccionada", cat);
+            window.location.href = "catalogo.html";
+        }
+
+        function cargarContactos() {
+            const web = JSON.parse(localStorage.getItem("contenidoWeb")) || {};
+            const wsp = localStorage.getItem("lunara_whatsapp") || `https://wa.me/${NUMERO_WHATSAPP_LUNARA}`;
+            const wspInfo = localStorage.getItem("lunara_whatsapp_info") || "938549752";
+
+            document.getElementById("linkWhatsapp").href = wsp;
+            document.getElementById("infoWhatsappFooter").textContent = wspInfo;
+            document.getElementById("linkInstagram").href = web.instagram || "https://www.instagram.com/lunaratutiendafavorita?igsh=YXRoZDdqOGp0ZTBt";
+            document.getElementById("infoInstagramFooter").textContent = web.instagram_info || "@lunaratutiendafavorita";
+            document.getElementById("linkFacebook").href = web.facebook || "https://www.facebook.com/share/1Ex3nrZ1Z1/";
+            document.getElementById("infoFacebookFooter").textContent = web.facebook_info || "LUNARA Oficial";
+            document.getElementById("linkTikTok").href = web.tiktok || "https://www.tiktok.com/@lunara4807?_r=1&_t=ZS-98Q7eq26KFk";
+            document.getElementById("infoTikTokFooter").textContent = web.tiktok_info || "@lunara4807";
+            document.getElementById("linkGmail").href = web.gmail ? `mailto:${web.gmail}` : "mailto:lunaratutiendafavorita@gmail.com";
+            document.getElementById("infoCorreoFooter").textContent = web.gmail_info || "lunaratutiendafavorita@gmail.com";
+        }
+
+        // MODAL
+        const modalRegistro = document.getElementById('modalRegistro');
+        const btnAbrirRegistro = document.getElementById('btnAbrirRegistro');
+        const cerrarModalRegistro = document.getElementById('cerrarModalRegistro');
+
+        btnAbrirRegistro?.addEventListener('click', () => modalRegistro.classList.add('activo'));
+        cerrarModalRegistro?.addEventListener('click', () => modalRegistro.classList.remove('activo'));
+// ======================================================
+// PRODUCTOS DESTACADOS
+// ======================================================
+
+function cargarProductosDestacados() {
+
+    const contenedor = document.getElementById("productosDestacados");
+
+    if (!contenedor) return;
+
+    const productos = JSON.parse(
+        localStorage.getItem("productos")
+    ) || [];
+
+    contenedor.innerHTML = "";
+
+    if (productos.length === 0) {
+        contenedor.innerHTML = `
+            <p style="
+                grid-column: 1 / -1;
+                text-align:center;
+                color:var(--texto-claro);
+                padding:40px;
+            ">
+                No hay productos disponibles.
+            </p>
+        `;
+        return;
+    }
+
+    // Mostrar máximo 4 productos destacados
+    const destacados = productos.slice(0, 4);
+
+    destacados.forEach((producto, indice) => {
+
+        const tarjeta = document.createElement("article");
+
+        tarjeta.className = "producto-card";
+
+        tarjeta.innerHTML = `
+            <div class="producto-imagen">
+                <img 
+                    src="${producto.imagen || 'imagenes/producto-default.jpg'}"
+                    alt="${producto.nombre || 'Producto LUNARA'}"
+                    onerror="this.src='imagenes/producto-default.jpg'"
+                >
+            </div>
+
+            <div class="producto-info">
+
+                <div class="producto-categoria">
+                    ${producto.categoria || "Producto"}
+                </div>
+
+                <h3 class="producto-nombre">
+                    ${producto.nombre || "Producto LUNARA"}
+                </h3>
+
+                <div class="producto-precio">
+                    S/ ${Number(producto.precio || 0).toFixed(2)}
+                </div>
+
+                <div class="producto-acciones">
+
+                    <button 
+                        class="btn-ver-producto"
+                        onclick="verProductoDestacado(${indice})">
+                        Ver
+                    </button>
+
+                    <button 
+                        class="btn-agregar-producto"
+                        onclick="agregarProductoDestacado(${indice})">
+                        Agregar
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+
+        contenedor.appendChild(tarjeta);
+    });
+}
+
+
+// ======================================================
+// BOTÓN VER
+// ======================================================
+
+function verProductoDestacado(indice) {
+
+    localStorage.setItem(
+        "productoSeleccionado",
+        indice
+    );
+
+    window.location.href = "producto.html";
+}
+
+
+// ======================================================
+// BOTÓN AGREGAR
+// ======================================================
+
+function agregarProductoDestacado(indice) {
+
+    const productos = JSON.parse(
+        localStorage.getItem("productos")
+    ) || [];
+
+    const producto = productos[indice];
+
+    if (!producto) {
+        alert("No se encontró el producto.");
+        return;
+    }
+
+    let carrito = JSON.parse(
+        localStorage.getItem("carrito")
+    ) || [];
+
+    const existe = carrito.find(
+        item => item.codigo === producto.codigo
+    );
+
+    if (existe) {
+
+        existe.cantidad += 1;
+
+    } else {
+
+        carrito.push({
+            nombre: producto.nombre,
+            codigo: producto.codigo,
+            precio: producto.precio,
+            imagen: producto.imagen,
+            color: "N/A",
+            talla: "N/A",
+            cantidad: 1
+        });
+    }
+
+    localStorage.setItem(
+        "carrito",
+        JSON.stringify(carrito)
+    );
+
+    if (typeof actualizarContadorCarrito === "function") {
+        actualizarContadorCarrito();
+    }
+
+    alert("✅ Producto agregado al carrito.");
+}
+        window.addEventListener('click', (e) => {
+            if (e.target === modalRegistro) modalRegistro.classList.remove('activo');
+        });
+
+        // REGISTRO
+        document.getElementById("formRegistroPublico")?.addEventListener("submit", e => {
+            e.preventDefault();
+
+            const cliente = {
+                id: "CLI-" + Date.now().toString().slice(-5),
+                nombre: document.getElementById("regNombre").value.trim(),
+                telefono: document.getElementById("regTelefono").value.trim(),
+                correo: document.getElementById("regCorreo").value.trim(),
+                departamento: document.getElementById("regDepartamento").value.trim(),
+                provincia: document.getElementById("regProvincia").value.trim(),
+                distrito: document.getElementById("regDistrito").value.trim(),
+                direccion: document.getElementById("regDireccion").value.trim(),
+                aceptaPromociones: document.getElementById("regPromociones").checked,
+                fechaRegistro: new Date().toLocaleDateString("es-PE"),
+                estado: "Activo"
+            };
+
+            let lista = JSON.parse(localStorage.getItem("clientes")) || [];
+            lista.push(cliente);
+            localStorage.setItem("clientes", JSON.stringify(lista));
+
+            alert("Registro exitoso. Ya eres parte de LUNARA.");
+            modalRegistro.classList.remove('activo');
+            e.target.reset();
+            document.getElementById("btnAbrirRegistro").style.display = "none";
+        });
+
+        // CARGA GENERAL
+       window.addEventListener("load", () => {
+
+    cargarBannerInicio();
+    cargarContactos();
+    cargarProductosDestacados();
+
+    const clientesGuardados =
+        JSON.parse(localStorage.getItem("clientes")) || [];
+
+    const btnRegistro =
+        document.getElementById("btnAbrirRegistro");
+
+    if (btnRegistro && clientesGuardados.length > 0) {
+        btnRegistro.style.display = "none";
+    }
+
+    if (typeof actualizarContadorCarrito === "function") {
+        actualizarContadorCarrito();
+    }
+
+});
+
+        window.addEventListener("storage", cargarBannerInicio);
+        document.addEventListener("DOMContentLoaded", function () {
+    cargarBannerInicio();
+});
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LUNARA - Catálogo</title>
+<link rel="icon" type="image/png" href="imagenes/icono-lunara.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    
+    <style>
+        :root {
+            --fondo-pagina: #F8F5F0;
+            --texto-oscuro: #5C2433;
+            --texto-claro: #997A83;
+            --boton-rosa: #F4C5D7;
+            --boton-rosa-oscuro: #E981A4;
+            --borde-suave: #EBE5E0;
+            --blanco: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+            line-height: 1.5;
+        }
+
+        .titulo-marca {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .header {
+            background: var(--blanco);
+            padding: 22px 50px;
+            border-bottom: 1px solid var(--borde-suave);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--texto-oscuro);
+        }
+
+        .logo a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .buscador input {
+            padding: 10px 18px;
+            border: 1px solid var(--borde-suave);
+            border-radius: 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            outline: none;
+            width: 280px;
+            background: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+        }
+
+        .buscador input:focus {
+            border-color: var(--boton-rosa-oscuro);
+        }
+
+        .menu {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .menu a {
+            font-size: 13px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+            color: var(--texto-oscuro);
+            text-decoration: none;
+            transition: color 0.25s ease;
+        }
+
+        .menu a:hover {
+            color: var(--boton-rosa-oscuro);
+        }
+
+        .acciones-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn-registro-moderno {
+            background: var(--boton-rosa);
+            color: var(--texto-oscuro);
+            border: 1px solid var(--borde-suave);
+            padding: 10px 22px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-registro-moderno:hover {
+            background: var(--boton-rosa-oscuro);
+            color: var(--blanco);
+            transform: translateY(-1px);
+        }
+
+        .usuario {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            text-decoration: none;
+            color: var(--texto-oscuro);
+            position: relative;
+        }
+
+        .usuario i {
+            font-size: 20px;
+            color: var(--boton-rosa-oscuro);
+        }
+
+        #contadorCarrito {
+            font-weight: 600;
+            font-size: 12px;
+            background: var(--boton-rosa-oscuro);
+            color: white;
+            width: 18px;
+            height: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+
+        .contenido-centro {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 50px;
+        }
+
+        .principal {
+            margin-bottom: 40px;
+        }
+
+        .filtros {
+            display: flex;
+            justify-content: center;
+            gap: 35px;
+            flex-wrap: wrap;
+            padding-bottom: 25px;
+            border-bottom: 1px solid var(--borde-suave);
+        }
+
+        .filtros .categoria-item {
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--texto-oscuro);
+            transition: all 0.25s ease;
+            padding-bottom: 5px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .filtros .categoria-item.activo,
+        .filtros .categoria-item:hover {
+            color: var(--boton-rosa-oscuro);
+            border-bottom-color: var(--boton-rosa-oscuro);
+        }
+
+        .catalogo .productos {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 25px;
+        }
+
+        .tarjeta-producto {
+            background: transparent;
+            transition: transform 0.25s ease;
+        }
+
+        .tarjeta-producto:hover {
+            transform: translateY(-3px);
+        }
+
+        .tarjeta-producto-img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            background: var(--blanco);
+            margin-bottom: 12px;
+            border: 1px solid var(--borde-suave);
+            border-radius: 8px;
+        }
+
+        .tarjeta-producto-nombre {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--texto-oscuro);
+            margin-bottom: 4px;
+        }
+
+        .tarjeta-producto-precio {
+            font-size: 13px;
+            color: var(--texto-claro);
+            margin-bottom: 10px;
+        }
+
+        .botones-producto {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-agregar {
+            flex: 1;
+            padding: 8px;
+            background: var(--boton-rosa);
+            border: none;
+            border-radius: 20px;
+            color: var(--texto-oscuro);
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-agregar:hover {
+            background: var(--boton-rosa-oscuro);
+            color: var(--blanco);
+        }
+
+        .btn-ver {
+            flex: 1;
+            padding: 8px;
+            background: var(--blanco);
+            border: 1px solid var(--borde-suave);
+            border-radius: 20px;
+            color: var(--texto-oscuro);
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .btn-ver:hover {
+            border-color: var(--boton-rosa-oscuro);
+            color: var(--boton-rosa-oscuro);
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(92, 36, 51, 0.4);
+            backdrop-filter: blur(6px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.activo {
+            display: flex;
+        }
+
+        .modal-contenido {
+            background: var(--blanco);
+            padding: 35px;
+            width: 90%;
+            max-width: 460px;
+            position: relative;
+            border: 1px solid var(--borde-suave);
+            border-radius: 12px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .cerrar-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--texto-claro);
+            transition: color 0.25s ease;
+        }
+
+        .cerrar-modal:hover {
+            color: var(--boton-rosa-oscuro);
+        }
+
+        .modal-contenido h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            margin-bottom: 5px;
+            color: var(--texto-oscuro);
+        }
+
+        .modal-sub {
+            color: var(--texto-claro);
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .campo {
+            margin-bottom: 15px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: var(--texto-oscuro);
+        }
+
+        .campo input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--borde-suave);
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            outline: none;
+            background: var(--fondo-pagina);
+            color: var(--texto-oscuro);
+            transition: border-color 0.25s ease;
+        }
+
+        .campo input:focus {
+            border-color: var(--boton-rosa-oscuro);
+        }
+
+        .fila-doble, .fila-triple {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .fila-doble .campo, .fila-triple .campo {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .checkbox input {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--boton-rosa-oscuro);
+        }
+
+        .checkbox label {
+            font-size: 13px;
+            color: var(--texto-oscuro);
+        }
+
+        .btn-registrar {
+            width: 100%;
+            background: var(--boton-rosa);
+            color: var(--texto-oscuro);
+            padding: 13px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-registrar:hover {
+            background: var(--boton-rosa-oscuro);
+            color: var(--blanco);
+            transform: translateY(-1px);
+        }
+
+        @media (max-width: 992px) {
+            .catalogo .productos {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 18px;
+            }
+            .header {
+                padding: 20px 30px;
+                justify-content: center;
+            }
+            .menu {
+                width: 100%;
+                justify-content: center;
+                margin-top: 10px;
+            }
+        }
+        /* ==========================================
+   CATEGORÍAS DEL CATÁLOGO
+========================================== */
+
+.categorias-catalogo {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 45px;
+    flex-wrap: wrap;
+    padding: 10px 0 35px;
+    margin-bottom: 35px;
+    border-bottom: 1px solid var(--borde-suave);
+}
+
+.categoria-card {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Poppins', sans-serif;
+    color: var(--texto-oscuro);
+    transition: all 0.3s ease;
+}
+
+.categoria-circulo {
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid transparent;
+    background: var(--blanco);
+    transition: all 0.3s ease;
+}
+
+.categoria-circulo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.categoria-circulo.todos {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--boton-rosa);
+    color: var(--texto-oscuro);
+    font-size: 28px;
+}
+
+.categoria-card span {
+    font-size: 12px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.categoria-card:hover .categoria-circulo {
+    transform: translateY(-5px);
+    border-color: var(--boton-rosa-oscuro);
+    box-shadow: 0 6px 18px rgba(92, 36, 51, 0.12);
+}
+
+.categoria-card:hover span {
+    color: var(--boton-rosa-oscuro);
+}
+
+.categoria-card.activo .categoria-circulo {
+    border-color: var(--boton-rosa-oscuro);
+    box-shadow: 0 0 0 4px rgba(233, 129, 164, 0.12);
+}
+
+.categoria-card.activo span {
+    color: var(--boton-rosa-oscuro);
+    font-weight: 600;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .categorias-catalogo {
+        gap: 25px;
+    }
+
+    .categoria-circulo {
+        width: 80px;
+        height: 80px;
+    }
+
+    .categoria-card span {
+        font-size: 10px;
+    }
+}
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="logo">
+            <h2><a href="index.html">LUNARA</a></h2>
+        </div>
+
+        <div class="buscador">
+            <input id="busqueda" type="text" placeholder="Buscar productos...">
+        </div>
+
+        <nav class="menu">
+            <a href="index.html">Inicio</a>
+            <a href="catalogo.html" class="activo">Catálogo</a>
+            <a href="contacto.html">Contacto</a>
+        </nav>
+
+        <div class="acciones-header">
+            <button id="btnAbrirRegistro" class="btn-registro-moderno">
+                <i class="fa-solid fa-user-plus"></i> Regístrate
+            </button>
+            <a href="carrito.html" class="usuario">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="contadorCarrito">0</span>
+            </a>
+        </div>
+    </header>
+
+    <div class="contenido-centro">
+        <div class="principal">
+<div class="categorias-catalogo">
+
+    <button class="categoria-card activo" onclick="mostrarTodos(this)">
+        <div class="categoria-circulo todos">
+            <i class="fa-solid fa-border-all"></i>
+        </div>
+        <span>Todos</span>
+    </button>
+
+    <button class="categoria-card" onclick="filtrarCategoria('Ropa', this)">
+        <div class="categoria-circulo">
+            <img src="imagenes/categoria-ropa.jpg" alt="Ropa">
+        </div>
+        <span>Ropa</span>
+    </button>
+
+    <button class="categoria-card" onclick="filtrarCategoria('Accesorios', this)">
+        <div class="categoria-circulo">
+            <img src="imagenes/categoria-accesorios.jpg" alt="Accesorios">
+        </div>
+        <span>Accesorios</span>
+    </button>
+
+    <button class="categoria-card" onclick="filtrarCategoria('Belleza', this)">
+        <div class="categoria-circulo">
+            <img src="imagenes/categoria-belleza.jpg" alt="Belleza">
+        </div>
+        <span>Belleza</span>
+    </button>
+
+<button class="categoria-card" onclick="filtrarCategoria('Niños', this)">        <div class="categoria-circulo">
+            <img src="imagenes/categoria-ninos.jpg" alt="ninos">
+        </div>
+        <span>Niños</span>
+    </button>
+
+    <button class="categoria-card" onclick="filtrarCategoria('Hogar', this)">
+        <div class="categoria-circulo">
+            <img src="imagenes/categoria-hogar.jpg" alt="Hogar">
+        </div>
+        <span>Hogar</span>
+    </button>
+
+</div>
+        </div>
+
+        <section class="catalogo">
+            <div id="lista-productos" class="productos"></div>
+        </section>
+    </div>
+
+    <div class="modal" id="modalRegistro">
+        <div class="modal-contenido">
+            <span class="cerrar-modal" id="cerrarModalRegistro">&times;</span>
+            <h2>Únete a LUNARA</h2>
+            <p class="modal-sub">Regístrate para acceder a beneficios y promociones exclusivas.</p>
+            
+            <form id="formRegistroPublico">
+                <div class="campo">
+                    <label>Nombre Completo *</label>
+                    <input type="text" id="regNombre" required placeholder="Tus nombres y apellidos">
+                </div>
+                
+                <div class="fila-doble">
+                    <div class="campo">
+                        <label>WhatsApp *</label>
+                        <input type="tel" id="regTelefono" required placeholder="999999999">
+                    </div>
+                    <div class="campo">
+                        <label>Correo *</label>
+                        <input type="email" id="regCorreo" required placeholder="correo@ejemplo.com">
+                    </div>
+                </div>
+
+                <div class="fila-triple">
+                    <div class="campo">
+                        <label>Departamento</label>
+                        <input type="text" id="regDepartamento" placeholder="Ej. Lima">
+                    </div>
+                    <div class="campo">
+                        <label>Provincia</label>
+                        <input type="text" id="regProvincia" placeholder="Ej. Lima">
+                    </div>
+                    <div class="campo">
+                        <label>Distrito</label>
+                        <input type="text" id="regDistrito" placeholder="Ej. Miraflores">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label>Dirección (Opcional)</label>
+                    <input type="text" id="regDireccion" placeholder="Calle, número, dpto.">
+                </div>
+
+                <div class="checkbox">
+                    <input type="checkbox" id="regPromociones" checked>
+                    <label for="regPromociones">Acepto recibir promociones y novedades.</label>
+                </div>
+
+                <button type="submit" class="btn-registrar">Completar Registro</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let productos = JSON.parse(localStorage.getItem('productos')) || [];
+        let categoriaActual = 'todos';
+
+window.onload = function() {
+
+    const clientesGuardados = JSON.parse(localStorage.getItem('clientes')) || [];
+
+    if (clientesGuardados.length > 0) {
+        document.getElementById('btnAbrirRegistro').style.display = 'none';
+    }
+
+    actualizarContadorCarrito();
+
+    document.getElementById('busqueda').addEventListener('input', buscarProductos);
+
+    // ================================
+    // RECIBIR CATEGORÍA DESDE INICIO
+    // ================================
+
+    const categoriaGuardada = localStorage.getItem('categoriaSeleccionada');
+
+    if (categoriaGuardada) {
+
+        categoriaActual = categoriaGuardada;
+
+        // Buscar el botón correspondiente
+        const botones = document.querySelectorAll('.categoria-card');
+
+        botones.forEach(boton => {
+            boton.classList.remove('activo');
+
+            const nombreCategoria = boton.querySelector('span')?.textContent.trim();
+
+            if (
+                nombreCategoria &&
+                nombreCategoria.toLowerCase() === categoriaGuardada.toLowerCase()
+            ) {
+                boton.classList.add('activo');
+            }
+        });
+
+        // Mostrar solamente esa categoría
+        buscarProductos();
+
+        // Borrar para que no quede guardada permanentemente
+        localStorage.removeItem('categoriaSeleccionada');
+
+    } else {
+
+        // Si entra directamente al catálogo
+        categoriaActual = 'todos';
+
+        const botonTodos = document.querySelector('.categoria-card');
+
+        if (botonTodos) {
+            botonTodos.classList.add('activo');
+        }
+
+        cargarProductos();
+    }
+};
+
+        function cargarProductos(lista = productos) {
+            const contenedor = document.getElementById('lista-productos');
+            contenedor.innerHTML = '';
+
+            if(lista.length === 0) {
+                contenedor.innerHTML = `<p style="grid-column: 1/-1; text-align:center; color:var(--texto-claro); padding:40px;">No se encontraron productos</p>`;
+                return;
+            }
+
+            lista.forEach(prod => {
+                const tarjeta = document.createElement('div');
+                tarjeta.className = 'tarjeta-producto';
+                tarjeta.innerHTML = `
+                    <img src="${prod.imagen || 'data:image/gif;base64,R0lGODlhAQABAIAAAMLCwgAAACH5BAAAAAAALAAAAAABAAEAAAICRAEAOw=='}" class="tarjeta-producto-img" alt="${prod.nombre}">
+                    <h3 class="tarjeta-producto-nombre">${prod.nombre}</h3>
+                    <p class="tarjeta-producto-precio">S/ ${Number(prod.precio).toFixed(2)}</p>
+                    <div class="botones-producto">
+                        <button class="btn-ver" onclick="verDetalle(${productos.indexOf(prod)})">Ver</button>
+                        <button class="btn-agregar" onclick="agregarAlCarrito(${productos.indexOf(prod)})">Agregar</button>
+                    </div>
+                `;
+                contenedor.appendChild(tarjeta);
+            });
+        }
+
+function mostrarTodos(boton) {
+    categoriaActual = 'todos';
+    marcarFiltroActivo(boton);
+    buscarProductos();
+}
+
+function filtrarCategoria(categoria, boton) {
+    categoriaActual = categoria;
+    marcarFiltroActivo(boton);
+    buscarProductos();
+}
+
+function marcarFiltroActivo(botonActivo) {
+    document.querySelectorAll('.categoria-card').forEach(btn => {
+        btn.classList.remove('activo');
+    });
+
+    if (botonActivo) {
+        botonActivo.classList.add('activo');
+    }
+}
+
+
+        function buscarProductos() {
+            const texto = document.getElementById('busqueda').value.toLowerCase().trim();
+            let listaFiltrada = categoriaActual === 'todos' ? productos : productos.filter(p => p.categoria === categoriaActual);
+            
+            if(texto) {
+                listaFiltrada = listaFiltrada.filter(p => 
+                    p.nombre.toLowerCase().includes(texto) ||
+                    (p.codigo && p.codigo.toLowerCase().includes(texto))
+                );
+            }
+            cargarProductos(listaFiltrada);
+        }
+
+        function agregarAlCarrito(indice) {
+            const prod = productos[indice];
+            let carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            
+            const existe = carrito.find(i => i.indice === indice);
+            if(existe) {
+                existe.cantidad++;
+            } else {
+                carrito.push({
+                    indice: indice,
+                    nombre: prod.nombre,
+                    precio: prod.precio,
+                    imagen: prod.imagen,
+                    color: prod.colores?.split(',')[0] || '',
+                    talla: prod.tallas?.split(',')[0] || '',
+                    cantidad: 1
+                });
+            }
+
+            localStorage.setItem('carrito', JSON.stringify(carrito));
+            actualizarContadorCarrito();
+            alert('✅ Producto agregado al carrito');
+        }
+
+        function actualizarContadorCarrito() {
+            const carrito = JSON.parse(localStorage.getItem('carrito')) || [];
+            document.getElementById('contadorCarrito').textContent = carrito.reduce((sum, i) => sum + i.cantidad, 0);
+        }
+
+        // ✅ FUNCIÓN CORREGIDA Y CONECTADA CON LA PÁGINA DE DETALLE
+        function verDetalle(indice) {
+            localStorage.setItem("productoSeleccionado", indice);
+            window.location.href = "producto.html";
+        }
+
+        const modalRegistro = document.getElementById('modalRegistro');
+        document.getElementById('btnAbrirRegistro')?.addEventListener('click', () => modalRegistro.classList.add('activo'));
+        document.getElementById('cerrarModalRegistro')?.addEventListener('click', () => modalRegistro.classList.remove('activo'));
+        window.addEventListener('click', (e) => {
+            if (e.target === modalRegistro) modalRegistro.classList.remove('activo');
+        });
+
+        document.getElementById('formRegistroPublico')?.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const nuevoCliente = {
+                id: 'CLI-' + Date.now().toString().slice(-4),
+                nombre: document.getElementById('regNombre').value.trim(),
+                telefono: document.getElementById('regTelefono').value.trim(),
+                correo: document.getElementById('regCorreo').value.trim(),
+                departamento: document.getElementById('regDepartamento').value.trim(),
+                provincia: document.getElementById('regProvincia').value.trim(),
+                distrito: document.getElementById('regDistrito').value.trim(),
+                direccion: document.getElementById('regDireccion').value.trim(),
+                aceptaPromociones: document.getElementById('regPromociones').checked,
+                fechaRegistro: new Date().toLocaleDateString('es-PE'),
+                estado: 'Activo'
+            };
+            let clientes = JSON.parse(localStorage.getItem('clientes')) || [];
+            clientes.push(nuevoCliente);
+            localStorage.setItem('clientes', JSON.stringify(clientes));
+            alert('✅ ¡Registro exitoso! Ya eres parte de LUNARA.');
+            modalRegistro.classList.remove('activo');
+            this.reset();
+            document.getElementById('btnAbrirRegistro').style.display = 'none';
+        });
+    </script>
+
+</body>
+</html>

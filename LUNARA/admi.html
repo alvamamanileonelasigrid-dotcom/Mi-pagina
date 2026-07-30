@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Administrador | LUNARA</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+<div class="admin">
+    <!-- ================= SIDEBAR ================= -->
+    <aside class="sidebar">
+        <div class="logo">
+            <h2>LUNARA</h2>
+            <p>Panel Administrativo</p>
+        </div>
+        <nav>
+            <button class="menu activo" data-seccion="dashboard" type="button">
+                <i class="fa-solid fa-chart-line"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="menu" data-seccion="productos" type="button">
+                <i class="fa-solid fa-box"></i>
+                <span>Productos</span>
+            </button>
+            <button class="menu" data-seccion="pedidosVentas" type="button">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span>Pedidos y Ventas</span>
+            </button>
+            <button class="menu" data-seccion="clientes" type="button">
+                <i class="fa-solid fa-users"></i>
+                <span>Clientes</span>
+            </button>
+            <button class="menu" data-seccion="reportes" type="button">
+                <i class="fa-solid fa-chart-pie"></i>
+                <span>Reportes</span>
+            </button>
+            <button class="menu" data-seccion="finanzas" type="button">
+                <i class="fa-solid fa-wallet"></i>
+                <span>Finanzas</span>
+            </button>
+            <button class="menu" data-seccion="tienda" type="button">
+                <i class="fa-solid fa-store"></i>
+                <span>Mi Tienda</span>
+            </button>
+            <button class="menu" data-seccion="configuracion" type="button">
+                <i class="fa-solid fa-gear"></i>
+                <span>Configuración</span>
+            </button>
+        </nav>
+        <div class="sidebar-footer">
+            <button id="cerrarSesion" type="button">
+                <i class="fa-solid fa-right-from-bracket"></i>
+                Cerrar sesión
+            </button>
+        </div>
+    </aside>
+
+    <!-- ================= CONTENIDO PRINCIPAL ================= -->
+    <main class="contenido">
+        <header class="topbar">
+            <div>
+                <h1>Panel de Control</h1>
+                <p>Bienvenido nuevamente a LUNARA.</p>
+            </div>
+            <div class="acciones-top">
+                <div class="buscar">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="buscarGeneral" placeholder="Buscar en el sistema...">
+                </div>
+                <div class="usuario">
+                    <img src="imagenes/admin.png" alt="Administrador">
+                    <div>
+                        <h4>Administrador</h4>
+                        <p>Online</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD - YA MODIFICADO -->
+<section class="seccion activa" id="dashboard">
+    <h2>Resumen General</h2>
+    <div class="cards-dashboard">
+        <div class="card"><i class="fa-solid fa-box-open"></i><h3 id="totalProductos">0</h3><p>Productos Totales</p></div>
+        <div class="card"><i class="fa-solid fa-clock"></i><h3 id="dashPendientes">0</h3><p>Pedidos Pendientes</p></div>
+        <div class="card"><i class="fa-solid fa-credit-card"></i><h3 id="dashPorVerificar">0</h3><p>Pagos por Verificar</p></div>
+        <div class="card"><i class="fa-solid fa-truck-fast"></i><h3 id="dashEnviados">0</h3><p>Pedidos Enviados</p></div>
+        <div class="card"><i class="fa-solid fa-sack-dollar"></i><h3 id="dashboardIngresos">S/ 0.00</h3><p>Ingresos Totales</p></div>
+    </div>
+    <div class="dashboard-grid">
+        <div class="panel">
+            <h3>Productos con stock bajo</h3>
+            <table>
+                <thead><tr><th>Producto</th><th>Stock</th></tr></thead>
+                <tbody id="stockBajo"></tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+        <!-- PRODUCTOS -->
+        <section class="seccion" id="productos">
+            <div class="titulo-seccion">
+                <h2>Gestión de Productos (Inventario)</h2>
+                <button class="btn-principal" id="nuevoProducto" type="button">
+                    <i class="fa-solid fa-plus"></i> Nuevo Producto
+                </button>
+            </div>
+            <div class="barra-superior">
+                <div class="buscar-producto">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="buscarProducto" placeholder="Buscar producto...">
+                </div>
+                
+
+            </div>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr><th>Imagen</th><th>Código</th><th>Nombre</th><th>Categoría</th><th>Color</th><th>Talla</th><th>Precio</th><th>Stock</th><th>Estado</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody id="tablaProductos"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- PEDIDOS Y VENTAS - TABLA MEJORADA -->
+        <section class="seccion" id="pedidosVentas">
+            <div class="titulo-seccion">
+                <h2>Pedidos y Ventas</h2>
+                <button class="btn-principal" id="btnAnadirPedido" type="button">
+                    <i class="fa-solid fa-plus"></i> Nuevo Pedido
+                </button>
+            </div>
+            <div class="barra-superior">
+                <div class="buscar-producto">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="buscarPedidoInput" placeholder="Buscar pedido...">
+                </div>
+                <div class="buscar-producto">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="buscarClientePedidoInput" placeholder="Buscar cliente...">
+                </div>
+        
+
+<button id="eliminarSeleccionados" class="btn-principal">
+    <i class="fa-solid fa-trash"></i>
+    Eliminar seleccionados
+</button>
+                <select id="filtroEstadoPedido">
+                    <option value="todos">Todos los estados</option>
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Por verificar">Por verificar</option>
+                    <option value="Pago aprobado">Pago aprobado</option>
+                    <option value="En camino">En camino</option>
+                    <option value="Entregado">Entregado</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+            </div>
+           <div class="tabla-contenedor">
+    <table>
+        <thead>
+           <tr>
+            <th>
+Seleccionar
+</th>
+    <th>Fecha</th>
+<th>Pedido</th>
+    <th>Cliente</th>
+    <th>Detalle de Productos</th>
+    <th>Total</th>
+                <th>Envío</th>
+                <th>Dirección</th> <!-- ✅ NUEVA COLUMNA -->
+                <th>Estado</th>
+                <th>Comprobante</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody id="tablaPedidosVentas"></tbody>
+    </table>
+</div>
+        </section>
+
+        <!-- CLIENTES -->
+        <section class="seccion" id="clientes">
+            <div class="titulo-seccion">
+                <h2>Clientes Registrados</h2>
+                <button class="btn-principal" id="nuevoCliente" type="button">
+                    <i class="fa-solid fa-user-plus"></i> Nuevo Cliente
+                </button>
+            </div>
+            <div class="barra-superior">
+                <div class="buscar-producto">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="text" id="buscarCliente" placeholder="Buscar cliente...">
+                </div>
+            </div>
+            <div class="tabla-contenedor">
+                <table>
+                    <thead>
+                        <tr><th>ID</th><th>Nombre Completo</th><th>Teléfono</th><th>Correo</th><th>Ubicación</th><th>Estado</th><th>Acciones</th></tr>
+                    </thead>
+                    <tbody id="tablaClientes"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- REPORTES -->
+        <section class="seccion" id="reportes">
+            <div class="titulo-seccion">
+                <h2>Reportes del Sistema</h2>
+                <button class="btn-principal" id="generarReporte" type="button">
+                    <i class="fa-solid fa-file-pdf"></i> Generar Reporte PDF
+                </button>
+            </div>
+            <div class="cards-dashboard">
+                <div class="card"><i class="fa-solid fa-chart-column"></i><h3 id="reporteVentas">0</h3><p>Ventas Registradas</p></div>
+                <div class="card"><i class="fa-solid fa-ranking-star"></i><h3 id="productoTop">---</h3><p>Producto Más Vendido</p></div>
+            </div>
+        </section>
+
+        <!-- FINANZAS -->
+        <section class="seccion" id="finanzas">
+            <div class="titulo-seccion">
+                <h2>Finanzas y Movimientos</h2>
+                <button class="btn-principal" id="registrarGasto" type="button">
+                    <i class="fa-solid fa-plus"></i> Registrar Gasto
+                </button>
+            </div>
+            <div class="cards-dashboard">
+                <div class="card"><i class="fa-solid fa-sack-dollar"></i><h3 id="ingresosMes">S/ 0.00</h3><p>Ingresos</p></div>
+                <div class="card"><i class="fa-solid fa-credit-card"></i><h3 id="egresosMes">S/ 0.00</h3><p>Gastos</p></div>
+                <div class="card"><i class="fa-solid fa-piggy-bank"></i><h3 id="saldoCaja">S/ 0.00</h3><p>Saldo en Caja</p></div>
+            </div>
+            <div style="margin-top:30px;">
+                <h3>Lista de Gastos Registrados</h3>
+                <div class="tabla-contenedor" style="margin-top:15px;">
+                    <table>
+                        <thead>
+                            <tr><th>Fecha</th><th>Categoría</th><th>Tipo</th><th>Monto (S/)</th><th>Observación</th><th>Acciones</th></tr>
+                        </thead>
+                        <tbody id="tablaGastos"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+           
+        <!-- TIENDA -->
+        <section class="seccion" id="tienda">
+            <div class="titulo-seccion"><h2>Mi Tienda - LUNARA</h2></div>
+            <div class="tabs-tienda">
+                <button class="tab-tienda activa" id="tabPortal" type="button">
+                    <i class="fa-solid fa-globe"></i> Portal
+                </button>
+                <button class="tab-tienda" id="tabPagos" type="button">
+                    <i class="fa-solid fa-credit-card"></i> Pagos
+                </button>
+                <button class="tab-tienda" id="tabContacto" type="button">
+                    <i class="fa-solid fa-address-book"></i> Contacto
+                </button>
+            </div>
+
+            <div id="contenidoPortal" class="panel">
+                <h3>Configuración del Portal</h3>
+                <div class="grid-formulario">
+                    <div class="grupo">
+                        <label>Título principal del Hero</label>
+                        <input type="text" id="tituloInicio" placeholder="Ej: Viste con estilo en LUNARA">
+                    </div>
+                    <div class="grupo">
+                        <label>Subtítulo o Eslogan</label>
+                        <input type="text" id="subtituloInicio" placeholder="Ej: Nueva Colección Primavera - Verano">
+                    </div>
+                    <div class="grupo" style="grid-column: span 2;">
+                        <label>Descripción de Bienvenida</label>
+                        <textarea id="descripcionInicio" rows="3" placeholder="Texto descriptivo principal..."></textarea>
+                    </div>
+                    <div class="grupo">
+                        <label>Imagen del Portal</label>
+                        <input type="file" id="imagenPortalFile" accept="image/*" style="margin-bottom: 8px;">
+                        <input type="text" id="imagenPortal" placeholder="URL de la imagen">
+                        <input type="hidden" id="imagenPortalBase64">
+                        <div id="previewImagenPortal" style="margin-top: 8px; max-width: 200px; display: none;">
+                            <img id="imgPreview" style="width:100%; height: auto; border-radius:4px;">
+                        </div>
+                    </div>
+                    <div class="grupo">
+                        <label>Tamaño de Imagen</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="anchoImagen" placeholder="Ancho (px)" min="100" style="flex: 1;">
+                            <input type="number" id="altoImagen" placeholder="Alto (px)" min="100" style="flex: 1;">
+                        </div>
+                        <small style="color: #666;">Dejar vacío para tamaño automático</small>
+                    </div>
+                    <div class="grupo">
+                        <label>Texto del Botón Principal</label>
+                        <input type="text" id="textoBotonHero" placeholder="Ej: Ver Colección">
+                    </div>
+                </div>
+                <button class="btn-principal" id="guardarPortal" type="button" style="margin-top:20px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Portal
+                </button>
+            </div>
+
+            <div id="contenidoPagos" class="panel" style="display:none;">
+                <h3>Métodos de Pago del Checkout</h3>
+                <p style="color: #666; margin-bottom: 20px; font-size: 0.9em;">Solo los métodos activos aparecerán al cliente al pagar.</p>
+                <div class="grid-pagos-tienda" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px;">
+                    <div style="background:#fff; padding:20px; border-radius:10px; border:1px solid #e0e0e0;">
+                        <h4 style="margin:0 0 12px; color:#7b2cbf;">
+                            <i class="fa-solid fa-mobile-screen"></i> Yape 
+                            <label style="float:right;"><input type="checkbox" id="yapeActivo"> Activo</label>
+                        </h4>
+                        <div class="grupo"><label>Titular</label><input type="text" id="yapeTitular"></div>
+                        <div class="grupo"><label>Número</label><input type="text" id="yapeNumero"></div>
+                        <div class="grupo"><label>QR (URL)</label><input type="text" id="yapeQr"></div>
+                    </div>
+                    <div style="background:#fff; padding:20px; border-radius:10px; border:1px solid #e0e0e0;">
+                        <h4 style="margin:0 0 12px; color:#00b4d8;">
+                            <i class="fa-solid fa-mobile-screen"></i> Plin 
+                            <label style="float:right;"><input type="checkbox" id="plinActivo"> Activo</label>
+                        </h4>
+                        <div class="grupo"><label>Titular</label><input type="text" id="plinTitular"></div>
+                        <div class="grupo"><label>Número</label><input type="text" id="plinNumero"></div>
+                        <div class="grupo"><label>QR (URL)</label><input type="text" id="plinQr"></div>
+                    </div>
+                    <div style="background:#fff; padding:20px; border-radius:10px; border:1px solid #e0e0e0;">
+                        <h4 style="margin:0 0 12px; color:#003366;">
+                            <i class="fa-solid fa-building-columns"></i> BCP 
+                            <label style="float:right;"><input type="checkbox" id="bcpActivo"> Activo</label>
+                        </h4>
+                        <div class="grupo"><label>Titular</label><input type="text" id="bcpTitular"></div>
+                        <div class="grupo"><label>N° Cuenta</label><input type="text" id="bcpCuenta"></div>
+                        <div class="grupo"><label>CCI</label><input type="text" id="bcpCci"></div>
+                    </div>
+                    <div style="background:#fff; padding:20px; border-radius:10px; border:1px solid #e0e0e0;">
+                        <h4 style="margin:0 0 12px; color:#004481;">
+                            <i class="fa-solid fa-building-columns"></i> BBVA 
+                            <label style="float:right;"><input type="checkbox" id="bbvaActivo"> Activo</label>
+                        </h4>
+                        <div class="grupo"><label>Titular</label><input type="text" id="bbvaTitular"></div>
+                        <div class="grupo"><label>N° Cuenta</label><input type="text" id="bbvaCuenta"></div>
+                        <div class="grupo"><label>CCI</label><input type="text" id="bbvaCci"></div>
+                    </div>
+                    <div style="background:#fff; padding:20px; border-radius:10px; border:1px solid #e0e0e0;">
+                        <h4 style="margin:0 0 12px; color:#00a650;">
+                            <i class="fa-solid fa-building-columns"></i> Interbank 
+                            <label style="float:right;"><input type="checkbox" id="interbankActivo"> Activo</label>
+                        </h4>
+                        <div class="grupo"><label>Titular</label><input type="text" id="interbankTitular"></div>
+                        <div class="grupo"><label>N° Cuenta</label><input type="text" id="interbankCuenta"></div>
+                        <div class="grupo"><label>CCI</label><input type="text" id="interbankCci"></div>
+                    </div>
+                </div>
+                <button class="btn-principal" id="guardarConfigPagos" type="button" style="margin-top:20px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Métodos de Pago
+                </button>
+            </div>
+
+            <div id="contenidoContacto" class="panel" style="display:none;">
+                <h3>Configuración de Contacto</h3>
+                <p style="color:#666; margin-bottom:20px;">Edita toda la información que se muestra en la página de Contacto y el pie de página.</p>
+                <div class="grid-formulario">
+                    <div class="grupo"><label>WhatsApp (texto visible)</label><input type="text" id="c_whatsapp" placeholder="938 549 752"></div>
+                    <div class="grupo"><label>Número WhatsApp (solo dígitos)</label><input type="text" id="c_whatsapp_num" placeholder="51938549752"></div>
+                    <div class="grupo"><label>Instagram</label><input type="text" id="c_instagram" placeholder="@lunara"></div>
+                    <div class="grupo"><label>Facebook</label><input type="text" id="c_facebook" placeholder="LUNARA Oficial"></div>
+                    <div class="grupo"><label>TikTok</label><input type="text" id="c_tiktok" placeholder="@lunara"></div>
+                    <div class="grupo"><label>Correo Electrónico</label><input type="email" id="c_correo" placeholder="contacto@lunara.com"></div>
+                    <div class="grupo" style="grid-column: span 2;">
+                        <label>Imagen de la página Contacto</label>
+                        <input type="file" id="c_img_contacto" accept="image/*" style="margin-bottom:8px;">
+                        <div id="preview_contacto" style="margin-top:10px; max-width:180px; display:none;">
+                            <img id="prev_img_contacto" style="width:100%; border-radius:8px;">
+                        </div>
+                    </div>
+                </div>
+                <button class="btn-principal" id="guardarContacto" type="button" style="margin-top:20px;">
+                    <i class="fa-solid fa-floppy-disk"></i> Guardar Datos de Contacto
+                </button>
+            </div>
+        </section>
+
+        <!-- CONFIGURACIÓN -->
+        <section class="seccion" id="configuracion">
+            <h2>Configuración del Sistema</h2>
+            <div class="formulario">
+                <div class="grupo"><label>Nombre del Administrador</label><input type="text" id="adminNombre"></div>
+                <div class="grupo"><label>Correo</label><input type="email" id="adminCorreo"></div>
+                <button class="btn-principal" id="guardarConfiguracion" type="button">Guardar Cambios</button>
+            </div>
+        </section>
+
+<!-- ================================= MODALES ================================= -->
+<div id="modalProducto" class="modal">
+    <div class="modal-contenido">
+        <h3>Gestión de Producto</h3>
+        <form id="formProducto">
+            <input type="hidden" id="productoId">
+            <div class="campo-form">
+                <label>Nombre:</label>
+                <input type="text" id="nombreProducto" required>
+            </div>
+            <div class="campo-form">
+                <label>Código:</label>
+                <input type="text" id="codigoProducto">
+            </div>
+            <div class="campo-form">
+                <label>Precio (S/):</label>
+                <input type="number" step="0.01" id="precioProducto" required>
+            </div>
+            <div class="campo-form">
+                <label>Stock:</label>
+                <input type="number" id="stockProducto" required>
+            </div>
+            <div class="campo-form">
+                <label>Categoría:</label>
+                <select id="categoriaProducto" required>
+                    <option value="">Seleccionar</option>
+                    <option value="Ropa">Ropa</option>
+                    <option value="Accesorios">Accesorios</option>
+                    <option value="Belleza">Belleza</option>
+                    <option value="Hogar">Hogar</option>
+                    <option value="Niños">Niños</option>
+                </select>
+            </div>
+            <div class="campo-form">
+                <label>Colores (separados por coma):</label>
+                <input type="text" id="colorProducto">
+            </div>
+            <div class="campo-form">
+                <label>Tallas (separadas por coma):</label>
+                <input type="text" id="tallaProducto">
+            </div>
+            <div class="campo-form">
+                <label>Imagen:</label>
+                <input type="file" id="imagenProducto" accept="image/*">
+            </div>
+            <div class="acciones-modal">
+                <button type="button" class="cerrar">X</button>
+                <button type="submit" class="btn-principal">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- MODAL DE PEDIDO MEJORADO -->
+<div id="modalPedido" class="modal">
+    <div class="modal-contenido" style="max-width:580px;">
+        <h3>Añadir / Editar Pedido</h3>
+        <form id="formPedido">
+            <input type="hidden" id="pedidoId">
+            <div class="campo-form">
+                <label>Nº de Pedido:</label>
+                <input type="text" id="pedIdInput" placeholder="#PED-001">
+            </div>
+            <div class="campo-form">
+                <label>Cliente:</label>
+                <div class="opciones-cliente">
+                    <label><input type="radio" name="tipoCliente" value="registrado" checked> Seleccionar registrado</label>
+                    <label><input type="radio" name="tipoCliente" value="manual"> Escribir manualmente</label>
+                </div>
+                <select id="pedClienteRegistrado">
+                    <option value="">Seleccionar cliente...</option>
+                </select>
+                <input type="text" id="pedClienteManual" placeholder="Nombre del cliente" style="display:none;">
+            </div>
+
+            <div style="border-top:1px solid var(--borde); margin:15px 0; padding-top:15px;">
+                <h4 style="margin-bottom:10px;"><i class="fa-solid fa-box"></i> Agregar Productos del Inventario</h4>
+                
+                <div class="campo-form">
+                    <label>Seleccionar Producto:</label>
+                    <select id="selProductoPedido">
+                        <option value="">Cargando productos...</option>
+                    </select>
+                </div>
+                <div class="fila-doble">
+                    <div class="campo-form">
+                        <label>Color:</label>
+                        <select id="selColorPedido"><option value="">Primero elige producto</option></select>
+                    </div>
+                    <div class="campo-form">
+                        <label>Talla:</label>
+                        <select id="selTallaPedido"><option value="">Primero elige producto</option></select>
+                    </div>
+                </div>
+                <div class="campo-form">
+                    <label>Cantidad (Stock disponible: <span id="stockDispTxt">0</span>):</label>
+                    <input type="number" id="selCantPedido" min="1" value="1">
+                </div>
+                <button type="button" id="btnAgregarProdPedido" class="btn-principal" style="width:100%; margin-top:8px; padding:8px;">
+                    <i class="fa-solid fa-plus"></i> Agregar al Pedido
+                </button>
+
+                <div style="margin-top:12px; background:#f9f9f9; padding:10px; border-radius:8px;">
+                    <h5 style="margin-bottom:6px;">Productos en este pedido:</h5>
+                    <div id="listaProdSeleccionados" style="font-size:13px;">
+                        <p style="color:#888;">Aún no has agregado productos.</p>
+                    </div>
+                    <div style="text-align:right; margin-top:8px; font-weight:bold;">
+                        Subtotal: S/ <span id="subtotalPedido">0.00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="campo-form">
+                <label>Tipo de Envío:</label>
+                <select id="pedEnvio">
+                    <option value="">Seleccionar</option>
+                    <option value="Delivery">Delivery</option>
+                    <option value="Agencia">Agencia</option>
+                    <option value="Punto de encuentro">Punto de encuentro</option>
+                    <option value="Otro">Otro</option>
+                </select>
+            </div>
+            <div class="campo-form">
+                <label>Dirección / Agencia / Lugar:</label>
+                <input type="text" id="pedDireccion">
+            </div>
+            <div class="campo-form">
+                <label>Transportista:</label>
+                <input type="text" id="pedTransportista">
+            </div>
+            <div class="campo-form">
+                <label>Costo de Envío (S/):</label>
+                <input type="number" step="0.01" id="pedCostoEnvio" value="0">
+            </div>
+            <div class="campo-form">
+                <label>Total a Pagar (S/):</label>
+                <input type="number" step="0.01" id="pedTotal" readonly>
+            </div>
+            <div class="campo-form">
+                <label>Estado:</label>
+                <select id="pedEstado">
+                    <option value="Pendiente">Pendiente</option>
+                    <option value="Por verificar">Por verificar</option>
+                    <option value="Pago aprobado">Pago aprobado</option>
+                    <option value="En camino">En camino</option>
+                    <option value="Entregado">Entregado</option>
+                    <option value="Cancelado">Cancelado</option>
+                </select>
+            </div>
+            <div class="acciones-modal">
+                <button type="button" class="cerrar">X</button>
+                <button type="submit" class="btn-principal">Guardar Pedido</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="modalGasto" class="modal">
+    <div class="modal-contenido">
+        <h3>Registrar Gasto</h3>
+        <form id="formGasto">
+            <div class="campo-form">
+                <label>Categoría:</label>
+                <select id="categoriaGasto" required>
+                    <option value="">Seleccionar categoría</option>
+                    <option value="Mercadería">Mercadería</option>
+                    <option value="Envíos">Envíos</option>
+                    <option value="Empaque">Empaque</option>
+                    <option value="Publicidad">Publicidad</option>
+                    <option value="Servicios digitales">Servicios digitales</option>
+                    <option value="Comisiones">Comisiones</option>
+                    <option value="Local">Local</option>
+                    <option value="Equipamiento">Equipamiento</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Mantenimiento">Mantenimiento</option>
+                    <option value="Impuestos">Impuestos</option>
+                    <option value="Proveedores">Proveedores</option>
+                    <option value="Clientes">Clientes</option>
+                    <option value="Administrativo">Administrativo</option>
+                    <option value="Otros">Otros</option>
+                </select>
+            </div>
+            <div class="campo-form">
+                <label>Tipo:</label>
+                <select id="tipoGasto" required>
+                    <option value="">Primero elige una categoría</option>
+                </select>
+            </div>
+            <div class="campo-form">
+                <label>Monto (S/):</label>
+                <input type="number" step="0.01" id="montoGasto" required>
+            </div>
+            <div class="campo-form">
+                <label>Observación:</label>
+                <input type="text" id="observacionGasto" placeholder="Detalles adicionales...">
+            </div>
+            <div class="acciones-modal">
+                <button type="button" class="cerrar">X</button>
+                <button type="submit" class="btn-principal">Guardar Gasto</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="modalCliente" class="modal">
+    <div class="modal-contenido">
+        <h3>Gestión de Cliente</h3>
+        <form id="formCliente">
+            <input type="hidden" id="clienteId">
+            <div class="campo-form">
+                <label>Nombre Completo:</label>
+                <input type="text" id="clienteNombre" required>
+            </div>
+            <div class="campo-form">
+                <label>Teléfono:</label>
+                <input type="text" id="clienteTelefono">
+            </div>
+            <div class="campo-form">
+                <label>Correo:</label>
+                <input type="email" id="clienteCorreo">
+            </div>
+            <div class="campo-form">
+                <label>Departamento / Ubicación:</label>
+                <input type="text" id="clienteDepartamento">
+            </div>
+            <div class="campo-form">
+                <label>Estado:</label>
+                <select id="clienteEstado">
+                    <option value="Activo">Activo</option>
+                    <option value="Inactivo">Inactivo</option>
+                </select>
+            </div>
+            <div class="acciones-modal">
+                <button type="button" class="cerrar">X</button>
+                <button type="submit" class="btn-principal">Guardar</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+    </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
